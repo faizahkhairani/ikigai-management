@@ -44,7 +44,7 @@ export function UserMenu() {
                   ) : (
                     <>
                       {/* Avatar */}
-                      <div className="w-9 h-9 rounded-full bg-emerald-900 flex items-center justify-center text-xs font-medium text-white shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-xs font-medium text-white shrink-0">
                         {profile?.name?.charAt(0) ?? "?"}
                       </div>
 

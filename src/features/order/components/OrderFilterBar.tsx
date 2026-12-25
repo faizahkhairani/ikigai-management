@@ -57,7 +57,7 @@ const OrderFilterBar = ({ filters, batches, onApply }: Props) => {
       <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
 
       <Input
-        className="h-9 w-full rounded-md border-slate-200 bg-white pl-9 text-sm shadow-sm placeholder:text-slate-400 focus-visible:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-100"
+        className="h-9 w-full rounded-md border-slate-200 bg-white pl-9 text-sm shadow-sm placeholder:text-slate-400 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
         placeholder="Cari resi, nama, identifier, no. WA"
         value={draft.search ?? ''}
         onChange={(e) =>
@@ -110,7 +110,7 @@ const OrderFilterBar = ({ filters, batches, onApply }: Props) => {
           type="submit"
           size="sm"
           disabled={!isDirty}
-          className="h-9 rounded-md bg-pastel-blue-dark px-4 text-sm font-medium text-white shadow-none hover:bg-blue-600 disabled:bg-slate-100 disabled:text-slate-400"
+          className="h-9 rounded-md bg-primary px-4 text-sm font-medium text-white shadow-none hover:bg-primary/80 disabled:bg-slate-100 disabled:text-slate-400"
         >
           Terapkan
         </Button>

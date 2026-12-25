@@ -1,12 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import {
   FileSignature,
-  Layers,
-  LayoutDashboard,
-  Package,
   SearchCheck,
   ShoppingBag,
-  Users,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -21,13 +17,7 @@ import {
   SidebarRail,
 } from '@/components/ui/sidebar';
 import { NavUser } from './sidebar/NavUser';
-
-const navItems = [
-  { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
-  { title: 'Orders', url: '/orders', icon: Package },
-  { title: 'Batch', url: '/batch', icon: Layers },
-  { title: 'Customers', url: '/customers', icon: Users },
-];
+import { navItems } from './navItems';
 
 const otherNavItems = [
   { title: 'Public Form', url: '/order-form', icon: FileSignature },
@@ -49,7 +39,7 @@ export function AppSidebar() {
               render={<Link to="/" />}
               variant='ghost'
             >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-pastel-blue-dark">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary">
                 <ShoppingBag className='text-white' />
               </span>
               <div className="grid min-w-0 flex-1 text-start leading-tight group-data-[collapsible=icon]:hidden">

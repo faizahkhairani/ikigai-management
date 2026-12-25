@@ -62,6 +62,7 @@ export function LoginForm() {
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
                     aria-invalid={isInvalid}
+                    className="h-11 border-border bg-white"
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
@@ -85,6 +86,7 @@ export function LoginForm() {
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
                     aria-invalid={isInvalid}
+                    className="h-11 border-border bg-white"
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
@@ -95,7 +97,7 @@ export function LoginForm() {
           {error && <FieldError>{error}</FieldError>}
 
           <Field>
-            <Button className="rounded-md py-4" type="submit" disabled={isLoading}>
+            <Button className="h-11" type="submit" disabled={isLoading}>
               {isLoading ? <Loader2 className='animate-spin' /> : <LogIn />}
               Sign in
             </Button>
@@ -113,10 +115,10 @@ export function LoginForm() {
         </div>
 
         <div className='grid grid-cols-2 gap-2'>
-          <Button variant='outline' type='button' disabled={isLoading}>
+          <Button variant='outline' className='h-11' type='button' disabled={isLoading}>
             <IconGithub className='h-4 w-4' /> GitHub
           </Button>
-          <Button variant='outline' type='button' disabled={isLoading}>
+          <Button variant='outline' className='h-11' type='button' disabled={isLoading}>
             <IconFacebook className='h-4 w-4' /> Facebook
           </Button>
         </div>

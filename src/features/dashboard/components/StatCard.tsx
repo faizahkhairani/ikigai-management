@@ -4,8 +4,8 @@ import type { LucideIcon } from 'lucide-react';
 import { TrendBadge } from './TrendBadge';
 
 const TONES = {
-  blue: {
-    chip: 'bg-blue-100 text-pastel-blue-text',
+  primary: {
+    chip: 'bg-pastel-pink-soft text-pastel-pink-text',
     // label: 'text-slate-500',
   },
   mint: {
@@ -16,8 +16,8 @@ const TONES = {
     chip: 'bg-amber-100 text-amber-500',
     // label: 'text-amber-500',
   },
-  pink: {
-    chip: 'bg-red-100 text-pastel-pink-text',
+  red: {
+    chip: 'bg-red-100 text-red-500',
     // label: 'text-pastel-pink-text',
   },
 } as const;
@@ -32,13 +32,13 @@ type Props = {
   compareLabel?: string;
 };
 
-const StatCard = ({ title, value, hint, tone = 'blue', icon: Icon, previous, compareLabel }: Props) => {
+const StatCard = ({ title, value, hint, tone = 'primary', icon: Icon, previous, compareLabel }: Props) => {
   const t = TONES[tone];
 
   return (
     <Card className="bg-white border-none rounded-xl shadow-none">
-      <CardContent className="flex flex-col gap-4 px-4">
-        <div className="flex items-center gap-2">
+      <CardContent className="flex flex-col gap-3 px-3 sm:gap-4 sm:px-4">
+        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
           <span
             className={cn(
               'flex size-7 shrink-0 items-center justify-center rounded-full',
@@ -47,17 +47,17 @@ const StatCard = ({ title, value, hint, tone = 'blue', icon: Icon, previous, com
           >
             <Icon className="size-4" />
           </span>
-          <span className="truncate text-sm font-medium text-black">
+          <span className="min-w-0 flex-1 truncate text-sm font-medium text-black sm:flex-initial">
             {title}
           </span>
           {previous !== undefined && (
-            <div className='ml-auto'>
+            <div className="w-full sm:ml-auto sm:w-auto">
               <TrendBadge current={value} previous={previous} />
             </div>
           )}
         </div>
-        <div className="flex gap-2 items-end">
-          <span className="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+        <div className="flex flex-wrap items-end gap-x-2 sm:flex-nowrap">
+          <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
             {value}
           </span>
           {hint && (
@@ -70,7 +70,7 @@ const StatCard = ({ title, value, hint, tone = 'blue', icon: Icon, previous, com
           <p className={cn('text-sm font-medium', t.label)}>{compareLabel}</p>
         )} */}
         {compareLabel && (
-          <p className="text-sm text-slate-500">{compareLabel}</p>
+          <p className="text-xs text-slate-500 sm:text-sm">{compareLabel}</p>
         )}
       </CardContent>
     </Card>

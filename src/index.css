@@ -159,6 +159,33 @@
 }
 
 
+/* Tema pink khusus panel admin (data-theme dipasang di DashboardLayout).
+   Dipasang lewat :root supaya dialog/popover yang dirender di body ikut pink,
+   sementara halaman publik dan login tetap pakai warna default. */
+:root:not(.dark):has([data-theme='pink']) {
+  --background: #fdf8fb;
+
+  --primary: #ec4899;
+  --primary-foreground: #ffffff;
+
+  /* Biru jadi secondary, biar tetap beda dari primary (misal badge DP vs Lunas) */
+  --secondary: #dbeafe;
+  --secondary-foreground: #2563eb;
+
+  --accent: #fdf2f8;
+  --accent-foreground: #db2777;
+
+  --ring: #f9a8d4;
+
+  --chart-1: #ec4899;
+  --chart-2: #3b82f6;
+
+  --sidebar-primary: #ec4899;
+  --sidebar-accent: #fce7f1;
+  --sidebar-accent-foreground: #db2777;
+}
+
+
 .dark {
   --background: #17151a;
   --foreground: #f8fafc;
@@ -318,4 +345,10 @@
 
 .dark .status-stepper-line {
   background: #39353d;
+}
+/* Toast naik supaya tidak menutupi bottom nav admin di HP */
+@media (max-width: 767px) {
+  :root:has([data-slot='bottom-nav']) [data-slot='toast-viewport'] {
+    bottom: 5.5rem;
+  }
 }

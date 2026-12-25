@@ -91,7 +91,7 @@ const ImageUploadControl = ({
             type="button"
             size="sm"
             variant={highlight ? 'default' : 'outline'}
-            className="w-fit"
+            className="h-9 w-full sm:h-7 sm:w-fit"
             onClick={() => inputRef.current?.click()}
           >
             <ImagePlus />
@@ -101,8 +101,8 @@ const ImageUploadControl = ({
         </>
       ) : (
         <div className="flex items-center gap-3">
-          {preview && <img src={preview} alt="Preview" className="size-16 rounded-md object-cover" />}
-          <div className="flex flex-col gap-2">
+          {preview && <img src={preview} alt="Preview" className="size-16 shrink-0 rounded-md object-cover" />}
+          <div className="flex min-w-0 flex-col gap-2">
             <span className="max-w-48 truncate text-xs text-muted-foreground">{file.name}</span>
             <div className="flex gap-2">
               <Button size="sm" onClick={handleSubmit} disabled={isPending}>

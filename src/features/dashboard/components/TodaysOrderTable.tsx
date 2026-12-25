@@ -76,15 +76,15 @@ const TodayOrderTable = ({ orders, total }: Props) => (
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-slate-50/70">
-                <TableHead className="px-4 sm:px-5 text-black">
+                <TableHead className="px-2 sm:px-5 text-black">
                   Pelanggan
                 </TableHead>
                 <TableHead className="hidden md:table-cell text-black">
                   Resi
                 </TableHead>
-                <TableHead className="text-black">Barang</TableHead>
-                <TableHead className="text-black">Waktu</TableHead>
-                <TableHead className="px-4 text-right sm:px-5 text-black">
+                <TableHead className="hidden text-black sm:table-cell">Barang</TableHead>
+                <TableHead className="hidden text-black sm:table-cell">Waktu</TableHead>
+                <TableHead className="px-2 text-right sm:px-5 text-black">
                   Status
                 </TableHead>
               </TableRow>
@@ -93,16 +93,22 @@ const TodayOrderTable = ({ orders, total }: Props) => (
             <TableBody>
               {orders.map((order) => (
                 <TableRow key={order.id}>
-                  <TableCell className="px-4 sm:px-5">
+                  <TableCell className="px-2 sm:px-5">
                     <div className="flex items-center gap-3">
-                      <Avatar className="size-8">
+                      <Avatar className="size-8 max-[359px]:hidden">
                         <AvatarFallback className="text-xs font-semibold text-black">
                           {getInitials(order.customerName)}
                         </AvatarFallback>
                       </Avatar>
-                      <span className="max-w-40 truncate font-medium">
-                        {order.customerName}
-                      </span>
+                      <div className="min-w-0">
+                        <p className="max-w-28 truncate font-medium sm:max-w-40">
+                          {order.customerName}
+                        </p>
+                        {/* Di HP kolom Barang dan Waktu disembunyikan, infonya pindah ke sini */}
+                        <p className="text-xs text-muted-foreground tabular-nums sm:hidden">
+                          {order.itemCount} barang · {formatTime(order.createdAt)}
+                        </p>
+                      </div>
                     </div>
                   </TableCell>
 
@@ -110,15 +116,15 @@ const TodayOrderTable = ({ orders, total }: Props) => (
                     {order.resi}
                   </TableCell>
 
-                  <TableCell className="tabular-nums">
+                  <TableCell className="hidden tabular-nums sm:table-cell">
                     {order.itemCount} barang
                   </TableCell>
 
-                  <TableCell className="text-muted-foreground tabular-nums">
+                  <TableCell className="hidden text-muted-foreground tabular-nums sm:table-cell">
                     {formatTime(order.createdAt)}
                   </TableCell>
 
-                  <TableCell className="px-4 text-right sm:px-5">
+                  <TableCell className="px-2 text-right sm:px-5">
                     <Badge className={order_status_class[order.status]}>
                       {order_status_label[order.status]}
                     </Badge>

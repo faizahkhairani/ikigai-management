@@ -43,7 +43,7 @@ export function Header({ className, fixed, children, ...props }: HeaderProps) {
       >
         {/* <SidebarTrigger variant='outline' className='max-md:scale-125' /> */}
         <SidebarTrigger variant='outline' className='max-md:scale-125 hidden md:inline-flex' />
-        <Separator orientation='vertical' className='h-6 hidden md:inline-flex' />
+        <Separator orientation='vertical' className='h-6 md:inline-flex hidden' />
         {children}
       </div>
     </header>

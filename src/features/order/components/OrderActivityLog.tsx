@@ -18,7 +18,7 @@ const OrderActivityLog = ({ logs }: Props) => {
   }
 
   return (
-    <ul className="flex max-h-40 flex-col gap-2 overflow-y-auto">
+    <ul className="flex flex-col gap-2 sm:max-h-40 sm:overflow-y-auto">
       {[...logs].reverse().map((log) => (
         <li key={log.id} className="flex flex-col text-sm">
           <span className="font-medium">{describeLog(log)}</span>

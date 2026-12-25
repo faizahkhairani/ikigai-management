@@ -58,11 +58,11 @@ return (
     </div>
 
     {/* Pagination controls */}
-    <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+    <div className="flex items-center justify-between gap-3">
       {/* Page size */}
       <div className="flex items-center gap-2">
         <span className="whitespace-nowrap text-xs text-slate-500">
-          Baris per halaman
+          Baris<span className="hidden sm:inline"> per halaman</span>
         </span>
 
         <Select
@@ -86,7 +86,7 @@ return (
         </Select>
       </div>
 
-      <div className="hidden h-5 w-px bg-slate-200 sm:block" />
+      {/* <div className="hidden h-5 w-px bg-slate-200 sm:block" /> */}
 
       {/* Page navigation */}
       <div className="flex items-center gap-2">

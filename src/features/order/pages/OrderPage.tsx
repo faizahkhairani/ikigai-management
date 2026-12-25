@@ -10,9 +10,7 @@ import type { OrderFilters, OrderStatus, PaymentStatus } from "../types";
 import PageHeader from "@/components/common/PageHeader";
 import { notifyBulkResult } from "../utils/notifyBulkResult";
 import { toast } from "@/components/ui/toast";
-import { Button } from "@/components/ui/button";
-import { Download, Loader2 } from "lucide-react";
-import { useExportOrders } from "../hooks/useExportOrders";
+import ExportOrdersDialog from "../components/ExportOrdersDialog";
 import { useAuthStore } from "@/features/auth/store";
 import OpenOrderDialog from "../components/OpenOrderDialog";
 import { useCreateOrder } from "../hooks/useCreateOrder";
@@ -44,7 +42,6 @@ const OrderPage = () => {
   );
   const { bulkStatus, bulkPayment } = useBulkOrderActions();
   const createOrder = useCreateOrder();
-  const exportOrders = useExportOrders();
   // Panel ini cuma bisa diakses akun admin (dicek juga di server), tombol muncul kalau profil admin ada
   const isAdmin = useAuthStore((state) => state.profile !== null);
 
@@ -118,16 +115,6 @@ const OrderPage = () => {
       }
     );
 
-  const handleExport = () =>
-    exportOrders.mutate(undefined, {
-      onError: () =>
-        toast.add({
-          type: "error",
-          description: "Gagal export data order",
-          priority: "high",
-        }),
-    });
-
   if (error) return <p className="text-destructive">Gagal memuat order.</p>;
 
   return (
@@ -140,21 +127,7 @@ const OrderPage = () => {
         />
 
         <div className="flex shrink-0 items-center gap-2">
-          {isAdmin && (
-            <Button
-              variant="white"
-              className="text-sm py-5"
-              onClick={handleExport}
-              disabled={exportOrders.isPending}
-            >
-              {exportOrders.isPending ? "Mengekspor..." : "Export Excel"}
-              {exportOrders.isPending ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Download className="size-4" />
-              )}
-            </Button>
-          )}
+          {isAdmin && <ExportOrdersDialog />}
 
           <OpenOrderDialog
             batches={batches}

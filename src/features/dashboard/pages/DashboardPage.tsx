@@ -9,6 +9,7 @@ import { Package, CalendarCheck, PauseCircle, AlertTriangle, Layers } from 'luci
 import { cn } from "cn"
 import { NeedsAttentionCard } from '../components/NeedsAttentionCard';
 import TodayOrderTable from '../components/TodaysOrderTable';
+import StatusPipelineCard from '../components/StatusPipelineCard';
 
 const DashboardPage = () => {
   const { profile } = useAuthStore();
@@ -26,8 +27,8 @@ const DashboardPage = () => {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="lg:text-3xl text-2xl font-extrabold tracking-tight text-slate-900">
+        <div className="min-w-0 space-y-1">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl wrap-break-word font-extrabold tracking-tight text-slate-900">
             Welcome back, {profile?.name}
           </h1>
           <p className="text-sm text-slate-500">
@@ -35,20 +36,20 @@ const DashboardPage = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           {data?.batch && !showSkeleton && (
             <span
               className={cn(
-                'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium',
+                'inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium',
                 data.batch.status === 'active'
-                  ? 'bg-pastel-blue-soft text-pastel-blue-text'
+                  ? 'bg-pastel-pink-soft text-pastel-pink-text'
                   : 'bg-slate-100 text-slate-600'
               )}
             >
               <span
                 className={cn(
                   'size-1.5 rounded-full',
-                  data.batch.status === 'active' ? 'bg-pastel-blue-text' : 'bg-slate-400'
+                  data.batch.status === 'active' ? 'bg-pastel-pink-text' : 'bg-slate-400'
                 )}
               />
               {data.batch.status === 'active' ? 'Active' : 'Closed'}
@@ -56,7 +57,7 @@ const DashboardPage = () => {
           )}
 
           <OptionSelect
-            className=""
+            className="min-w-0"
             emptyLabel="Pilih batch..."
             value={batchId}
             options={batches.map((batch) => ({
@@ -74,8 +75,8 @@ const DashboardPage = () => {
       {showSkeleton && <DashboardSkeleton />}
 
       {!showSkeleton && data && !data.batch && (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-pastel-blue-dark/40 bg-pastel-blue/60 p-10 text-center">
-          <div className="flex size-11 items-center justify-center rounded-xl bg-pastel-blue-soft text-pastel-blue-text">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-pastel-pink-dark/40 bg-pastel-pink/60 p-10 text-center">
+          <div className="flex size-11 items-center justify-center rounded-xl bg-pastel-pink-soft text-pastel-pink-text">
             <Layers className="size-5" />
           </div>
           <p className="max-w-sm text-sm text-slate-600">
@@ -86,7 +87,7 @@ const DashboardPage = () => {
 
       {!showSkeleton && data?.batch && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatCard 
             title="Active Order" 
             value={data.totalOrders} 
@@ -116,13 +117,13 @@ const DashboardPage = () => {
             title="Issue" 
             value={data.byStatus.ISSUE} 
             hint="Needs attention" 
-            tone="pink" 
+            tone="red" 
             icon={AlertTriangle} 
             compareLabel='Action Required'
             />
           </div>
 
-          <div className="grid items-start gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
             <TodayOrderTable orders={data.todayOrders} total={data.todayCount} />
             {data.batch && (
               <NeedsAttentionCard
@@ -130,8 +131,8 @@ const DashboardPage = () => {
                 data={data.needsAttention}
               />
               )}
-            {/* <StatusChart byStatus={data.byStatus} />
-            <PaymentChart byPayment={data.byPayment} /> */}
+            <StatusPipelineCard byStatus={data.byStatus} />
+            {/* <PaymentChart byPayment={data.byPayment} /> */}
           </div>
 
           

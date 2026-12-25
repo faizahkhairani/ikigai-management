@@ -24,22 +24,28 @@ const CustomerSearchBar = ({ value, onApply }: Props) => {
   };
 
   return (
-    <form className="flex gap-2" onSubmit={handleSubmit}>
-      <Input
-        className="w-72 shadow-sm bg-white"
-        placeholder="Cari nama, identifier, atau no WA"
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-      />
-      <Button type="submit" disabled={!isDirty}>
-        <Search />
-        Cari
-      </Button>
-      {(value || draft) && (
-        <Button type="button" variant="ghost" onClick={handleReset}>
-          Reset
+    <form className="flex gap-3 items-center" onSubmit={handleSubmit}>
+      {/* Ukuran dan gaya input disamakan dengan OrderFilterBar */}
+      <div className="relative max-w-xs flex-1">
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+        <Input
+          className="h-9 w-full rounded-md border-slate-200 bg-white pl-9 text-sm shadow-sm placeholder:text-slate-400 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+          placeholder="Cari nama, identifier, atau no WA"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Button type="submit" size="lg" className="rounded-md px-4" disabled={!isDirty}>
+          Cari
         </Button>
-      )}
+        {(value || draft) && (
+          <Button type="button" variant="ghost" size="lg" onClick={handleReset}>
+            Reset
+          </Button>
+        )}
+      </div>
     </form>
   );
 };

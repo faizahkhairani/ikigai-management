@@ -35,7 +35,7 @@ const OptionSelect = <T extends string>({
       <PopoverTrigger
         className={cn(
           'flex h-9 w-fit max-w-full items-center gap-2 self-start rounded-md border border-dashed border-slate-300 bg-white px-3 text-sm text-black outline-none transition-colors',
-          'hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-100 data-popup-open:border-blue-400',
+          'hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-ring/30 data-popup-open:border-ring',
           className
         )}
       >
