@@ -27,7 +27,7 @@ const DashboardPage = () => {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="lg:text-3xl text-2xl font-extrabold tracking-tight text-slate-900">
             Welcome back, {profile?.name}
           </h1>
           <p className="text-sm text-slate-500">
@@ -56,7 +56,7 @@ const DashboardPage = () => {
           )}
 
           <OptionSelect
-            className="w-full sm:w-64"
+            className=""
             emptyLabel="Pilih batch..."
             value={batchId}
             options={batches.map((batch) => ({

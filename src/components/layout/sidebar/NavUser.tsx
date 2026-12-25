@@ -49,20 +49,19 @@ export function NavUser() {
       <SidebarMenu>
         <SidebarMenuItem>
           <DropdownMenu>
-            <DropdownMenuTrigger>
-              <SidebarMenuButton
-                size='lg'
-                variant='outline'
-              >
-                <Avatar className='h-8 w-8'>
-                  <AvatarFallback className="rounded-full bg-pastel-blue text-black">{getInitials(profile?.name)}</AvatarFallback>
-                </Avatar>
-                <div className='grid flex-1 text-start text-sm leading-tight'>
-                  <span className='truncate text-xs font-semibold text-black'>{profile?.name}</span>
-                  <span className='truncate text-xs text-black'>{profile?.email}</span>
-                </div>
-                <ChevronsUpDown className='ms-auto size-4' />
-              </SidebarMenuButton>
+            <DropdownMenuTrigger
+              render={<SidebarMenuButton size='lg' variant='outline' />}
+            >
+              <Avatar className='h-8 w-8'>
+                <AvatarFallback className='rounded-full bg-pastel-blue text-black'>
+                  {getInitials(profile?.name)}
+                </AvatarFallback>
+              </Avatar>
+              <div className='grid flex-1 text-start text-sm leading-tight'>
+                <span className='truncate text-xs font-semibold text-black'>{profile?.name}</span>
+                <span className='truncate text-xs text-black'>{profile?.email}</span>
+              </div>
+              <ChevronsUpDown className='ms-auto size-4' />
             </DropdownMenuTrigger>
             <DropdownMenuContent className="min-w-64">
               <DropdownMenuGroup>

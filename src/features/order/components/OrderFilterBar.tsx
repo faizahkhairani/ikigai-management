@@ -69,7 +69,7 @@ const OrderFilterBar = ({ filters, batches, onApply }: Props) => {
       {/* Filters and actions */}
       <div className="flex flex-wrap items-center gap-2 lg:ml-auto">
         <OptionSelect
-          emptyLabel="Semua Batch"
+          emptyLabel="Batch"
           value={draft.batchId}
           options={batches.map((batch) => ({
             value: batch.id,
@@ -79,28 +79,28 @@ const OrderFilterBar = ({ filters, batches, onApply }: Props) => {
         />
 
         <OptionSelect
-          emptyLabel="Semua tanggal"
+          emptyLabel="Date"
           value={draft.date}
           options={order_date_options}
           onChange={(date) => updateDraft({ date })}
         />
 
         <OptionSelect
-          emptyLabel="Semua status"
+          emptyLabel="Status"
           value={draft.status}
           options={order_status_options}
           onChange={(status) => updateDraft({ status })}
         />
 
         <OptionSelect
-          emptyLabel="Semua tipe"
+          emptyLabel="Type"
           value={draft.orderType}
           options={order_type_options}
           onChange={(orderType) => updateDraft({ orderType })}
         />
 
         <OptionSelect
-          emptyLabel="Semua order"
+          emptyLabel="Payment"
           value={draft.isHeld}
           options={order_held_options}
           onChange={(isHeld) => updateDraft({ isHeld })}

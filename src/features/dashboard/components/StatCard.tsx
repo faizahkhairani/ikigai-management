@@ -6,19 +6,19 @@ import { TrendBadge } from './TrendBadge';
 const TONES = {
   blue: {
     chip: 'bg-blue-100 text-pastel-blue-text',
-    label: 'text-pastel-blue-text',
+    // label: 'text-slate-500',
   },
   mint: {
     chip: 'bg-emerald-100 text-emerald-500',
-    label: 'text-emerald-500',
+    // label: 'text-emerald-500',
   },
   amber: {
     chip: 'bg-amber-100 text-amber-500',
-    label: 'text-amber-500',
+    // label: 'text-amber-500',
   },
   pink: {
     chip: 'bg-red-100 text-pastel-pink-text',
-    label: 'text-pastel-pink-text',
+    // label: 'text-pastel-pink-text',
   },
 } as const;
 
@@ -66,8 +66,11 @@ const StatCard = ({ title, value, hint, tone = 'blue', icon: Icon, previous, com
 
         </div>
         
-        {compareLabel && (
+        {/* {compareLabel && (
           <p className={cn('text-sm font-medium', t.label)}>{compareLabel}</p>
+        )} */}
+        {compareLabel && (
+          <p className="text-sm text-slate-500">{compareLabel}</p>
         )}
       </CardContent>
     </Card>

@@ -42,7 +42,7 @@ const TodayOrderTable = ({ orders, total }: Props) => (
       <div className="min-w-0 space-y-1">
         <CardTitle className="text-lg font-bold">Recent Orders</CardTitle>
         <CardDescription>
-          Order Hold dan Issue di batch ini, yang terlama di atas.
+          Order yang masuk hari ini
         </CardDescription>
       </div>
 
