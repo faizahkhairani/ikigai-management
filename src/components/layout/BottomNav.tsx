@@ -10,7 +10,7 @@ const NavItem = ({ title, url, icon: Icon }: (typeof navItems)[number]) => (
       className={({ isActive }) =>
         cn(
           'flex h-12 flex-col items-center justify-center gap-1 rounded-full text-[10px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
-          isActive ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground'
+          isActive ? 'text-sidebar-accent-foreground' : 'text-muted-foreground'
         )
       }
     >

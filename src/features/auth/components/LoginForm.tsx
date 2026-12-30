@@ -56,7 +56,7 @@ export function LoginForm() {
                     id={field.name}
                     name={field.name}
                     type="email"
-                    autoComplete="email"
+                    autoComplete="username"
                     placeholder="m@example.com"
                     value={field.state.value}
                     onBlur={field.handleBlur}

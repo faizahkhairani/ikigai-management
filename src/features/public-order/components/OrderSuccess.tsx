@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { CheckCircle2, Copy, Info, ArrowRight } from "lucide-react";
 import { Link } from 'react-router-dom';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from '@/components/ui/toast';
 
@@ -26,75 +25,55 @@ const OrderSuccess = ({ trackingToken, onNewOrder }: Props) => {
   };
 
   return (
-  <div className="mx-auto flex w-full max-w-md flex-col items-center gap-5 rounded-2xl border border-pink-100 bg-white p-5 text-center shadow-sm shadow-pink-100/40 sm:p-7">
-    <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-50">
-      <CheckCircle2 className="size-8 text-emerald-600" />
-    </div>
-
-    <div className="flex flex-col gap-2">
-      <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-        Order berhasil dikirim!
+    <div className="relative mx-auto w-full max-w-md rounded-[18px] bg-white px-5 pt-11 pb-5 text-center shadow-[0_4px_16px_rgb(115_38_82/0.09)] sm:px-8 sm:pb-7">
+      <h1 className="font-display text-[28px] leading-tight font-bold text-balance text-pastel-blue-text">
+        Order kamu sudah masuk!
       </h1>
-      <p className="text-sm leading-6 text-slate-500">
-        Simpan link tracking ini untuk memantau status ordermu kapan saja.
-        Jika link hilang, kamu tetap bisa melacak pesanan menggunakan nomor resi
-        di halaman tracking.
-      </p>
-    </div>
-
-    <div className="w-full space-y-2 rounded-xl border border-pink-100 bg-[#fdf8fb] p-3 text-left">
-      <p className="text-xs font-semibold text-slate-700">
-        Link tracking pesanan
+      <p className="mt-2 text-[15px] leading-relaxed text-pretty text-slate-600">
+        Simpan link di bawah untuk cek status kapan saja. Kalau hilang, cari
+        pakai nomor resi, Nomor WhatsApp, atau Username mu di halaman Tracking.
       </p>
 
-      <div className="flex min-w-0 gap-2">
-        <Input
-          readOnly
-          value={trackingUrl}
-          onFocus={(e) => e.target.select()}
-          className="h-10 min-w-0 bg-white text-sm"
-        />
-
-        <Button
-          type="button"
-          variant="outline"
-          onClick={handleCopy}
-          className="h-10 shrink-0 border-pink-200 bg-white text-pink-600 hover:bg-pink-50 hover:text-pink-700"
-        >
-          <Copy className="size-4" />
-          {copied ? "Tersalin" : "Salin"}
-        </Button>
+      {/* Link tracking */}
+      <div className="mt-6 border-y-[1.5px] border-dashed border-pastel-purple-dark/70 py-5 text-left">
+        <label htmlFor="tracking-url" className="text-sm font-bold text-slate-800">
+          Link tracking kamu
+        </label>
+        <div className="mt-2 flex gap-2">
+          <Input
+            id="tracking-url"
+            readOnly
+            value={trackingUrl}
+            onFocus={(e) => e.target.select()}
+            className="h-12 min-w-0 flex-1 rounded-[14px] border-[1.5px] border-slate-200 bg-pastel-purple px-4 text-base text-ellipsis text-slate-800 shadow-none sm:text-sm"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleCopy}
+            className="h-12 min-w-24 shrink-0 rounded-[14px] border-[1.5px] border-pastel-pink-text bg-white px-4 font-display text-[15px] font-semibold text-pastel-pink-text shadow-none hover:bg-pastel-pink hover:text-pastel-pink-text"
+          >
+            <span aria-live="polite">{copied ? 'Tersalin!' : 'Salin'}</span>
+          </Button>
+        </div>
       </div>
 
-      <p className="text-xs leading-5 text-slate-500">
-        <Info className="mr-1 inline size-3.5 align-text-bottom" />
-        Simpan link ini agar mudah diakses kembali.
-      </p>
-    </div>
-
-    <div className="flex w-full flex-col gap-2">
       <Link
         to={trackingPath}
-        className={buttonVariants({
-          className:
-            "h-11 w-full rounded-xl",
-        })}
+        className="mt-6 flex h-13 w-full items-center justify-center rounded-full bg-pastel-pink-text font-display text-base font-semibold text-white shadow-[0_5px_0_#f8c8de] transition hover:bg-pink-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pastel-blue-dark active:translate-y-0.75 active:shadow-[0_2px_0_#f8c8de]"
       >
         Lihat status order
-        <ArrowRight className="ml-2 size-4" />
       </Link>
-
       <Button
         type="button"
         variant="ghost"
         onClick={onNewOrder}
-        className="h-10 w-full rounded-xl text-slate-500 hover:bg-pink-50 hover:text-pink-700"
+        className="mt-3 h-11 rounded-full px-5 font-display text-[15px] font-medium text-slate-600 hover:bg-pastel-pink hover:text-pastel-pink-text"
       >
         Buat order lagi
       </Button>
     </div>
-  </div>
-);
+  );
 };
 
 export default OrderSuccess;

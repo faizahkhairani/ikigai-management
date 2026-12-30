@@ -8,6 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        pastel: "rounded-[14px] bg-pastel-blue-soft px-3 py-1.5 text-[13px] font-bold text-slate-800",
         pink: "bg-pastel-pink-dark text-primary-foreground hover:bg-pastel-pink-dark/80",
         white: "bg-white text-foreground hover:text-primary-foreground hover:bg-pastel-pink-dark/80 border-border shadow-sm",
         outline:

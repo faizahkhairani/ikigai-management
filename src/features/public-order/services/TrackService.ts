@@ -1,5 +1,5 @@
 import { api } from '@/lib/api';
-import type { TrackedOrder, TrackSearchQuery, TrackSearchResult } from '../types';
+import type { TrackedOrder, TrackSearchQuery, TrackSearchResult } from '../order-form/types';
 
 export const trackService = {
   getByToken: async (token: string): Promise<TrackedOrder> => {

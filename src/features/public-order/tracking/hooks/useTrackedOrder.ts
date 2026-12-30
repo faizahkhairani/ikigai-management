@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { trackService } from '../services/TrackService';
+import { trackService } from '../../services/TrackService';
 
 export const useTrackedOrder = (token: string) =>
   useQuery({

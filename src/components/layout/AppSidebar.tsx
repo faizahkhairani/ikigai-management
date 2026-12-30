@@ -2,7 +2,6 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   FileSignature,
   SearchCheck,
-  ShoppingBag,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -18,6 +17,8 @@ import {
 } from '@/components/ui/sidebar';
 import { NavUser } from './sidebar/NavUser';
 import { navItems } from './navItems';
+import Logo from '../common/Logo';
+
 
 const otherNavItems = [
   { title: 'Public Form', url: '/order-form', icon: FileSignature },
@@ -39,11 +40,12 @@ export function AppSidebar() {
               render={<Link to="/" />}
               variant='ghost'
             >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary">
-                <ShoppingBag className='text-white' />
-              </span>
+              <div className='justify-self-start rounded-xl'>
+              <Logo/>
+
+              </div>
               <div className="grid min-w-0 flex-1 text-start leading-tight group-data-[collapsible=icon]:hidden">
-                <span className="truncate text-lg font-bold tracking-tight">Ikigai Carry</span>
+                <span className="truncate text-xl font-bold tracking-tight">Carry</span>
                 <span className="truncate text-xs text-muted-foreground">Order Management</span>
               </div>
             </SidebarMenuButton>

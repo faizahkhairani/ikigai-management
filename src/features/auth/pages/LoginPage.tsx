@@ -1,7 +1,6 @@
 import { LoginForm } from '../components/LoginForm';
+import Logo from '@/components/common/Logo';
 
-// Isi dengan path gambar (misal '/logo.png' dari folder public). Kosong = kotak pink polos.
-const LOGO_IMAGE = '';
 
 export default function LoginPage() {
   return (
@@ -10,10 +9,8 @@ export default function LoginPage() {
       className="flex min-h-svh items-center justify-center bg-background px-6 py-8"
     >
       <main className="w-full max-w-sm">
-        <div className="mb-8 flex items-center justify-center gap-3">
-          <div className="size-10 shrink-0 overflow-hidden rounded-lg bg-pastel-pink-soft">
-            {LOGO_IMAGE && <img src={LOGO_IMAGE} alt="" className="size-full object-cover" />}
-          </div>
+        <div className="mb-8 flex items-center justify-center gap-2">
+          <Logo/>
           <h1 className="text-2xl font-bold tracking-tight text-black">Ikigai</h1>
         </div>
 

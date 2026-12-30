@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { IDENTIFIER_LABEL, normalizeIdentifier } from '@/lib/customer';
-import type { TrackSearchQuery } from '../types';
+import type { TrackSearchQuery } from '../../order-form/types';
 import { cn } from "cn";
 
 export type TrackSearchMode = 'resi' | 'phone' | 'identifier';
@@ -14,8 +14,8 @@ const MODE_CONFIG: Record<
   TrackSearchMode,
   { tab: string; label: string; placeholder: string; inputMode: 'text' | 'tel' }
 > = {
-  resi: { tab: 'No resi', label: 'No resi', placeholder: 'Nomor resi paketmu', inputMode: 'text' },
-  phone: { tab: 'No WA', label: 'No WhatsApp', placeholder: '08123456789', inputMode: 'tel' },
+  resi: { tab: 'No resi', label: 'Nomor Resi', placeholder: 'Masukkan nomor resi paketmu', inputMode: 'text' },
+  phone: { tab: 'No WA', label: 'Nomor WhatsApp', placeholder: 'Contoh: 08123456789', inputMode: 'tel' },
   identifier: {
     tab: 'Username',
     label: IDENTIFIER_LABEL,
@@ -71,7 +71,7 @@ const TrackSearchForm = ({ initialMode, initialValue, onSearch }: Props) => {
         ))}
       </div>
       <Field data-invalid={!!error} className="gap-2">
-        <FieldLabel htmlFor="track-query" className="text-sm font-medium text-stone-700">
+        <FieldLabel htmlFor="track-query" className="font-extrabold text-stone-700">
           {config.label}
         </FieldLabel>
 

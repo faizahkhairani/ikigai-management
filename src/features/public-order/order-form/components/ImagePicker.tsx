@@ -50,10 +50,10 @@ const ImagePicker = ({ id, file, onChange, isInvalid }: Props) => {
           <div className="flex flex-col gap-1">
             <span className="max-w-48 truncate text-xs text-muted-foreground">{file?.name}</span>
             <div className="flex gap-2">
-              <Button type="button" size="sm" variant="outline" onClick={openPicker}>
+              <Button type="button" size="sm" variant="pastel" onClick={openPicker}>
                 Ganti
               </Button>
-              <Button type="button" size="sm" variant="ghost" onClick={handleClear}>
+              <Button type="button" size="sm" variant="destructive" onClick={handleClear}>
                 <X />
                 Hapus
               </Button>
@@ -61,15 +61,18 @@ const ImagePicker = ({ id, file, onChange, isInvalid }: Props) => {
           </div>
         </>
       ) : (
+        <>
         <Button
           type="button"
-          variant="outline"
-          className={cn(isInvalid && 'border-destructive text-destructive')}
+          variant="pastel"
+          className={cn( 
+          isInvalid && 'border-destructive text-destructive')}
           onClick={openPicker}
         >
-          <ImagePlus />
-          Pilih foto
+          Pilih Foto
         </Button>
+        <span>Belum ada Foto</span>
+        </>
       )}
     </div>
   );

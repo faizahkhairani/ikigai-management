@@ -1,0 +1,16 @@
+export const TERMS = [
+  'Alamat WH / Hotel akan diberikan setelah FIX mengirim paket',
+  'Denda Rp 5.000.000 jika menyebarluaskan / menyalahgunakan / menghubungi alamat WH',
+  'Wajib mengisi Form Resi untuk semua paket yang dikirim ke WH',
+  'Jangan mengubah, menambah, mengurangi format alamat WH / Hotel yg ada',
+  'Segala bentuk penipuan / kesalahan penulisan alamat sehingga paket hilang, maka diluar tanggung jawab Ikigai',
+  'WAJIB KONFIRMASI terlebih dahulu sebelum melakukan pengiriman instant, jika tidak denda 50k/resi',
+  'H+3 barang sudah sampai tapi belum ada foto arrived, segera hubungi admin untuk dicarikan paket & fotonya',
+  'Fee WH & Handcarry dibayarkan setelah sampai Ina, dengan deadline 5x24 jam setelah tagihan keluar',
+  'Apabila Fee WH & Handcarry telat dibayarkan / melebihi deadline maka dikenai denda 5k/hari',
+  'Masa Simpan barang di Ikigai 2 Minggu untuk barang besar & 1 Bulan untuk barang kecil, dengan catatan konfirmasi terlebih dahulu',
+  'Tidak menulis CODE "Ikigai" saat mengirim barang ke WH / Tidak mengisi form sharing bagasi = Unclaimed',
+  'Batas klaim barang unclaimed adalah 1 bulan setelah barang sampai, jika melebihi maka menjadi milik Ikigai',
+  'Segala bentuk kehilangan / kerusakan selama proses pengiriman dari seller ke WH thai & WH Ina ke member diluar tanggung jawab Ikigai',
+  'DILARANG KERAS mengirim barang terlarang',
+];

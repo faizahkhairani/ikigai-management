@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import OrderDetailSkeleton from '@/features/order/components/OrderDetailSkeleton';
-import TrackedOrderCard from '../components/TrackedOrderCard';
-import { useTrackedOrder } from '../hooks/useTrackedOrder';
+import TrackedOrderCard from '../tracking/components/TrackedOrderCard';
+import { useTrackedOrder } from '../tracking/hooks/useTrackedOrder';
 import { ArrowLeft } from 'lucide-react';
 
 const TrackDetailPage = () => {

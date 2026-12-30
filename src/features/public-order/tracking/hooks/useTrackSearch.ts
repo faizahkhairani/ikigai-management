@@ -1,8 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { trackService } from '../services/TrackService';
-import type { TrackSearchQuery, TrackedOrderSummary } from '../types';
+import { trackService } from '../../services/TrackService';
+import type {
+  TrackSearchQuery,
+  TrackSearchResult,
+  TrackedOrderSummary,
+} from '../../order-form/types';
 
 const EMPTY_ORDERS: TrackedOrderSummary[] = [];
+const EMPTY_BATCHES: TrackSearchResult['batches'] = [];
 
 export const useTrackSearch = (
   query: TrackSearchQuery | null,
@@ -17,6 +22,7 @@ export const useTrackSearch = (
 
   return {
     orders: data?.orders ?? EMPTY_ORDERS,
+    batches: data?.batches ?? EMPTY_BATCHES,
     pagination: data?.pagination ?? null,
     isLoading,
     isFetching,

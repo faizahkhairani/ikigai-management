@@ -20,13 +20,11 @@ const BatchPage = lazy(() => import('@/features/batch/pages/BatchPage'));
 const CustomerPage = lazy(() => import('@/features/customer/pages/CustomerPage'));
 
 // Public (customer)
-const PublicHomePage = lazy(() => import('@/features/public-order/pages/PublicHomePage'))
 const PublicOrderPage = lazy(() => import('@/features/public-order/pages/PublicOrderPage'));
 const TrackSearchPage = lazy(() => import('@/features/public-order/pages/TrackSearchPage'));
 const TrackDetailPage = lazy(() => import('@/features/public-order/pages/TrackDetailPage'));
-const GuideFeePage = lazy(
-  () => import("@/features/public-order/pages/GuideFeePage"),
-);
+const GuidelinesAndFeePage = lazy(() => import("@/features/public-order/pages/GuideFeePage"));
+const UnclaimedPage = lazy(() => import('@/features/public-order/pages/UnclaimedPage'));
 
 function PageLoader() {
   return (
@@ -83,11 +81,11 @@ const router = createBrowserRouter([
     // Publik: tanpa AuthProvider, tidak ada request ke /admin/me
     element: withSuspense(<PublicLayout />, <FullScreenLoader />),
     children: [
-      { index: true, element: withSuspense(<PublicHomePage />) },
       { path: "/order-form", element: withSuspense(<PublicOrderPage />) },
       { path: "/track", element: withSuspense(<TrackSearchPage />) },
+      { path: "/unclaimed", element: withSuspense(<UnclaimedPage />) },
       { path: "/track/:token", element: withSuspense(<TrackDetailPage />) },
-      { path: "/guidelines", element: withSuspense(<GuideFeePage />) },
+      { path: "/", element: withSuspense(<GuidelinesAndFeePage />) },
     ],
   },
 ]);

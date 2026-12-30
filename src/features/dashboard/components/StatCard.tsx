@@ -1,25 +1,13 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { cn } from 'cn';
 import type { LucideIcon } from 'lucide-react';
+import { cn } from 'cn';
+import { Card, CardContent } from '@/components/ui/card';
 import { TrendBadge } from './TrendBadge';
 
 const TONES = {
-  primary: {
-    chip: 'bg-pastel-pink-soft text-pastel-pink-text',
-    // label: 'text-slate-500',
-  },
-  mint: {
-    chip: 'bg-emerald-100 text-emerald-500',
-    // label: 'text-emerald-500',
-  },
-  amber: {
-    chip: 'bg-amber-100 text-amber-500',
-    // label: 'text-amber-500',
-  },
-  red: {
-    chip: 'bg-red-100 text-red-500',
-    // label: 'text-pastel-pink-text',
-  },
+  primary: 'bg-pastel-pink-soft text-pastel-pink-text',
+  mint: 'bg-emerald-50 text-emerald-600',
+  amber: 'bg-amber-50 text-amber-600',
+  red: 'bg-red-50 text-red-600',
 } as const;
 
 type Props = {
@@ -33,45 +21,26 @@ type Props = {
 };
 
 const StatCard = ({ title, value, hint, tone = 'primary', icon: Icon, previous, compareLabel }: Props) => {
-  const t = TONES[tone];
+  const note = compareLabel ?? hint;
 
   return (
-    <Card className="bg-white border-none rounded-xl shadow-none">
-      <CardContent className="flex flex-col gap-3 px-3 sm:gap-4 sm:px-4">
-        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
-          <span
-            className={cn(
-              'flex size-7 shrink-0 items-center justify-center rounded-full',
-              t.chip
-            )}
-          >
+    <Card className="rounded-2xl border-none bg-white py-4 shadow-none">
+      <CardContent className="flex h-full flex-col px-4 sm:px-5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="min-w-0 truncate text-sm font-medium text-slate-600">{title}</span>
+          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-full', TONES[tone])}>
             <Icon className="size-4" />
           </span>
-          <span className="min-w-0 flex-1 truncate text-sm font-medium text-black sm:flex-initial">
-            {title}
-          </span>
-          {previous !== undefined && (
-            <div className="w-full sm:ml-auto sm:w-auto">
-              <TrendBadge current={value} previous={previous} />
-            </div>
-          )}
         </div>
-        <div className="flex flex-wrap items-end gap-x-2 sm:flex-nowrap">
-          <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
-            {value}
-          </span>
-          {hint && (
-            <span className="truncate text-xs text-slate-500">{hint}</span>
-          )}
 
+        <span className="mt-1 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums sm:text-4xl">
+          {value}
+        </span>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+          {previous != null && <TrendBadge current={value} previous={previous} />}
+          {note && <p className="text-xs text-slate-500">{note}</p>}
         </div>
-        
-        {/* {compareLabel && (
-          <p className={cn('text-sm font-medium', t.label)}>{compareLabel}</p>
-        )} */}
-        {compareLabel && (
-          <p className="text-xs text-slate-500 sm:text-sm">{compareLabel}</p>
-        )}
       </CardContent>
     </Card>
   );

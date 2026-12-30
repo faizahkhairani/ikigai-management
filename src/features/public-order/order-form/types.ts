@@ -25,10 +25,15 @@ export type TrackedOrderSummary = {
   _count: { items: number };
 };
 
-export type TrackSearchQuery = { resi: string } | { phone: string } | { identifier: string };
+export type TrackSearchQuery = (
+  | { resi: string }
+  | { phone: string }
+  | { identifier: string }
+) & { batchId?: string };
 
 export type TrackSearchResult = {
   orders: TrackedOrderSummary[];
+  batches: { id: string; name: string }[];
   pagination: Pagination;
 };
 

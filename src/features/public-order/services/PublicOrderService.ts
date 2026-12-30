@@ -3,7 +3,7 @@ import type {
   OrderAvailability,
   SubmitPublicOrderPayload,
   SubmitPublicOrderResult,
-} from '../types';
+} from '../order-form/types';
 
 export const publicOrderService = {
   getAvailability: async (): Promise<OrderAvailability> => {

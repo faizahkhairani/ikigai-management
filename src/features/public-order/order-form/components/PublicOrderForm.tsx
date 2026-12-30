@@ -1,7 +1,6 @@
 import { useForm } from '@tanstack/react-form';
 import {
   ArrowRight,
-  Info,
   LoaderCircle,
   Plus,
   ShieldCheck,
@@ -38,21 +37,25 @@ type Props = {
   onSuccess: (trackingToken: string) => void;
 };
 
+function Sparkle({ className = 'size-3.5' }: { className?: string }) {
+  return (
+    <svg className={`shrink-0 fill-pastel-pink-text ${className}`} viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0C8.7 4.9 11.1 7.3 16 8C11.1 8.7 8.7 11.1 8 16C7.3 11.1 4.9 8.7 0 8C4.9 7.3 7.3 4.9 8 0Z" />
+    </svg>
+  );
+}
+
 function SectionHeader({
-  no,
   title,
   desc,
 }: {
-  no: string;
   title: string;
   desc: string;
 }) {
   return (
     <header className="mb-6">
-      <p className="text-[11px] font-bold tracking-[0.2em] text-pink-500">
-        {no}
-      </p>
-      <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-800">
+      <h2 className="mt-1 flex items-center gap-2 sm:text-xl font-extrabold tracking-tight text-slate-800">
+         <Sparkle />
         {title}
       </h2>
       <p className="mt-1 text-sm text-slate-500">{desc}</p>
@@ -98,25 +101,15 @@ return (
     e.stopPropagation();
     form.handleSubmit();
   }}
-  className="rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_12px_32px_-12px_rgba(28,25,23,0.08)] ring-1 ring-stone-200/70 sm:p-8"
+  className="form-card"
 >
-  {/* Intro */}
-  <aside className="mb-8 flex items-start gap-3 rounded-2xl border bg-pastel-blue p-4">
-    <Info className="mt-0.5 size-4 shrink-0 text-pink-500" />
-    <p className="text-xs leading-5 text-slate-800">
-      <span className="font-semibold text-slate-800">Tips tracking: </span>
-      Setelah order berhasil dikirim, kamu akan menerima tracking token untuk
-      melacak pesanan. Jika token hilang, kamu tetap bisa menggunakan nomor resi.
-    </p>
-  </aside>
 
   <FieldGroup>
     <div className="divide-y divide-stone-200/80">
       {/* 01 — Informasi pemesan */}
       <section className="pb-8">
         <SectionHeader
-          no="01"
-          title="Informasi pemesan"
+          title="01. Identitas Customer"
           desc="Username yang kamu pakai untuk menghubungi kami."
         />
 
@@ -153,8 +146,7 @@ return (
       {/* 02 — Informasi paket */}
       <section className="py-8">
         <SectionHeader
-          no="02"
-          title="Informasi paket"
+          title="02. Informasi paket"
           desc="Detail paket yang dikirim ke gudang Thailand."
         />
 
@@ -192,18 +184,21 @@ return (
                 field.state.meta.isTouched && !field.state.meta.isValid;
               return (
                 <Field data-invalid={isInvalid}>
-                  <FieldLabel htmlFor={field.name}>Foto bukti resi</FieldLabel>
-                  <ImagePicker
-                    id={field.name}
-                    file={field.state.value}
-                    onChange={field.handleChange}
-                    isInvalid={isInvalid}
-                  />
+                    <FieldLabel htmlFor={field.name}>Foto bukti resi</FieldLabel>
+                    <div className='upload-box'>
+                      <ImagePicker
+                        id={field.name}
+                        file={field.state.value}
+                        onChange={field.handleChange}
+                        isInvalid={isInvalid}
+                      />
+                    </div>
                   <FieldDescription>
                     Unggah foto resi atau struk paket, maksimal 2 MB.
                   </FieldDescription>
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
+
               );
             }}
           </form.Field>
@@ -214,18 +209,11 @@ return (
       <form.Field name="items" mode="array">
         {(itemsField) => (
           <section className="py-8">
-            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[11px] font-bold tracking-[0.2em] text-rose-400">
-                  03
-                </p>
-                <h2 className="mt-1 text-xl font-bold tracking-tight text-stone-900">
-                  Barang titipan
-                </h2>
-                <p className="mt-1 text-sm text-stone-500">
-                  Tambahkan barang yang ingin kamu pesan.
-                </p>
-              </div>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+              <SectionHeader
+                title="03. Detail Pesanan"
+                desc="Informasi pesanan yang ingin kamu pesan."
+              />
 
               <Button
                 type="button"
@@ -235,19 +223,19 @@ return (
                 onClick={() => itemsField.pushValue({ ...emptyItem })}
                 className="px-3 py-4"
               >
-                <Plus className="mr-1.5 size-4" />
+                <Plus className="mr-1.5 size-4 " />
                 Tambah barang
               </Button>
             </div>
 
-            <div className="space-y-3">
+            <div className="mt-4 space-y-3 sm:mt-0">
               {itemsField.state.value.map((_, index) => (
                 <div
                   key={index}
-                  className="rounded-2xl bg-pastel-bg p-4"
+                  className="rounded-2xl bg-pink-50 border-dashed border-pink-500 border p-4"
                 >
                   <div className="mb-4 flex items-center justify-between">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-pastel-pink-text">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-900">
                       Barang {String(index + 1).padStart(2, "0")}
                     </span>
 

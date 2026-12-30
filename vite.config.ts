@@ -10,4 +10,13 @@ export default defineConfig({
       '@': `${import.meta.dirname}/src`,
     },
   },
+  server: {
+    proxy: {
+      '/api': 'http://localhost:4000',
+    },
+  },
+  build: {
+  target: "safari15",
+  cssTarget: "safari15",
+},
 })

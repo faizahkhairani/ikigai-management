@@ -42,7 +42,7 @@ const BatchPage = () => {
     <div>
       <div className="flex justify-between gap-3">
         <PageHeader
-        title="Batch Management" 
+        title="Batch" 
         description="Kelola batch pengiriman dan periode order."
         />
         <OpenBatchDialog

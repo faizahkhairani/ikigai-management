@@ -3,6 +3,12 @@
 @import "shadcn/tailwind.css";
 @import '@fontsource-variable/inter';
 @import "@fontsource-variable/playfair-display";
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/nunito';
+@import '@fontsource/pacifico';
+@import '@fontsource/comic-neue/400.css';
+@import '@fontsource/comic-neue/700.css';
+@import "./features/public-order/guide-fee/guide-fee.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -10,6 +16,9 @@
   --font-heading: var(--font-sans);
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-comic: 'Comic Neue', cursive;
+  --font-display: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito Variable', system-ui, sans-serif;
+  --font-logo: 'Pacifico', cursive;
 
   /* Shadcn semantic colors */
   --color-background: var(--background);
@@ -346,6 +355,107 @@
 .dark .status-stepper-line {
   background: #39353d;
 }
+
+@utility focus-ring {
+  &:focus-visible {
+    @apply outline-3 outline-offset-2 outline-pastel-blue-dark;
+  }
+}
+
+@layer components {
+  .form-card {
+    @apply rounded-3xl bg-white p-5 ring-1 ring-stone-200/70 sm:p-8;
+    @apply shadow-[0_1px_2px_rgba(28,25,23,0.04),0_12px_32px_-12px_rgba(28,25,23,0.08)];
+  }
+
+  .upload-box {
+    @apply relative flex items-center gap-3 px-4 py-2;
+    @apply rounded-[14px] border-[1.5px] border-slate-200 bg-white;
+    @apply hover:border-pastel-purple-dark has-aria-invalid:border-red-700;
+    @apply has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-pastel-blue-dark;
+  }
+
+  .nav-bar {
+    @apply grid min-h-16 grid-cols-[1fr_auto] items-center px-3.5 py-1.5 md:min-h-19 md:grid-cols-[1fr_auto_1fr] md:px-5 md:py-3;
+    @apply rounded-[18px] border-[1.5px] border-dashed border-pastel-purple-dark bg-white shadow-[0_5px_0_#f8c8de];
+    @apply max-md:data-[open=true]:shadow-[0_5px_0_#f8c8de,0_18px_32px_rgb(115_38_82/0.18)];
+  }
+
+  .nav-toggle {
+    @apply focus-ring grid size-11 cursor-pointer place-items-center rounded-[14px] transition duration-300 active:scale-90 md:hidden;
+    @apply bg-pastel-pink-soft text-pastel-pink-text;
+    @apply aria-expanded:bg-pastel-pink-text aria-expanded:text-white;
+  }
+
+  /* .burger {
+    @apply relative block h-4 w-5;
+
+    span {
+      @apply absolute left-0 h-0.5 w-5 rounded bg-current transition duration-300;
+    }
+    span:nth-child(1) { @apply top-0; }
+    span:nth-child(2) { @apply top-1.75; }
+    span:nth-child(3) { @apply top-3.5; }
+  } */
+
+  .burger { @apply relative block h-4 w-5; }
+  .burger span { @apply absolute left-0 h-0.5 w-5 rounded bg-current transition duration-300; }
+  .burger span:nth-child(1) { @apply top-0; }
+  .burger span:nth-child(2) { @apply top-1.75; }
+  .burger span:nth-child(3) { @apply top-3.5; }
+
+  /* .nav-toggle[aria-expanded="true"] .burger {
+    span:nth-child(1) { @apply translate-y-1.75 rotate-45; }
+    span:nth-child(2) { @apply opacity-0; }
+    span:nth-child(3) { @apply -translate-y-1.75 -rotate-45; }
+  } */
+
+  .nav-toggle[aria-expanded="true"] .burger span:nth-child(1) { @apply translate-y-1.75 rotate-45; }
+  .nav-toggle[aria-expanded="true"] .burger span:nth-child(2) { @apply opacity-0; }
+  .nav-toggle[aria-expanded="true"] .burger span:nth-child(3) { @apply -translate-y-1.75 -rotate-45; }
+
+  /* .nav-menu {
+    @apply invisible col-span-2 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none;
+    @apply data-[open=true]:visible data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100;
+    @apply md:visible md:col-span-1 md:grid-rows-[1fr] md:opacity-100;
+  } */
+
+  .nav-menu { @apply invisible col-span-2 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out; }
+  .nav-menu[data-open="true"] { @apply visible grid-rows-[1fr] opacity-100; }
+
+  .nav-list {
+    @apply mt-2 grid gap-1 border-t border-slate-200 pt-2.5 pb-1.5 md:mt-0 md:flex md:gap-2.5 md:border-0 md:p-0;
+  }
+
+  @media (min-width: 48rem) {
+    .nav-menu { @apply visible col-span-1 grid-rows-[1fr] opacity-100; }
+  }
+
+  /* .nav-link {
+    @apply focus-ring flex min-h-12 w-full items-center rounded-[14px] px-3.5 md:min-h-11 md:justify-center md:rounded-full md:border md:px-5;
+    @apply font-display text-sm whitespace-nowrap uppercase transition-all duration-300 active:scale-95;
+    @apply bg-white text-slate-800 hover:bg-pastel-pink md:border-slate-200; */
+
+    .nav-link {
+    @apply focus-ring flex min-h-12 w-full items-center rounded-[14px] px-3.5 md:min-h-11 md:justify-center md:rounded-full md:border md:px-5;
+    @apply font-display text-sm whitespace-nowrap uppercase transition-all duration-300 active:scale-95;
+    @apply bg-white text-slate-800 hover:bg-pastel-pink md:border-slate-200;  
+
+    /* &[aria-current="page"] {
+      @apply bg-pastel-pink-text text-white md:border-transparent md:shadow-[0_3px_0_#f8c8de];
+    } */
+
+  }
+  
+  .nav-link[aria-current="page"] {
+    @apply bg-pastel-pink-text text-white md:border-transparent md:shadow-[0_3px_0_#f8c8de];
+  }
+  .label {
+    @apply text-sm font-bold text-slate-800;
+  }
+}
+
+
 /* Toast naik supaya tidak menutupi bottom nav admin di HP */
 @media (max-width: 767px) {
   :root:has([data-slot='bottom-nav']) [data-slot='toast-viewport'] {
