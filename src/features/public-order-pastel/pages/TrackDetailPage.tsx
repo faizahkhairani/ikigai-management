@@ -10,7 +10,7 @@ const TrackDetailPage = () => {
 
   if (isLoading) {
     return (
-      <div className="rounded-lg border bg-pink-50/70 p-5">
+      <div className="ik-panel p-5">
         <OrderDetailSkeleton />
       </div>
     );
@@ -31,7 +31,7 @@ const TrackDetailPage = () => {
   <div className="flex flex-col gap-5">
     <Link
       to="/track"
-      className="group inline-flex items-center gap-2 self-start text-sm font-medium text-stone-700 transition-colors hover:text-stone-900"
+      className="group inline-flex items-center gap-2 self-start text-ik-ink font-ik-title transition-colors hover:text-ik-ink"
     >
       <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" />
       Cari order lainnya

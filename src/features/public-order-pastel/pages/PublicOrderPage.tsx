@@ -20,17 +20,17 @@ const PublicOrderPage = () => {
     <div className="flex flex-col gap-4">
       <PageHeading title="[sharing bagasi] BKK - INA by Ikigai">Mohon dibaca & diperhatikan sampai akhir agar tidak terjadi miskomunikasi</PageHeading>
 
-      <section className="rounded-2xl border-l-[5px] border-pastel-pink-text bg-pastel-purple px-4 py-6 text-[13px] leading-[1.45] md:px-6" aria-labelledby="ik-terms-title">
-        <h2 id="ik-terms-title" className="label">Terms & Condition</h2>
-        <ul className="my-3 list-disc space-y-1 pl-5">{TERMS.map((t) => <li key={t}>{t}</li>)}</ul>
-        <p className="label">Mengisi Form = Menyetujui TnC yang berlaku</p>
+      <section className="ik-form-scope ik-terms px-4 py-6 text-sm leading-[1.45] md:px-6" aria-labelledby="ik-terms-title">
+        <h2 id="ik-terms-title" className="font-ik-title text-lg text-ik-ink">Terms & Condition</h2>
+        <ul className="my-3 space-y-1.5">{TERMS.map((t) => <li key={t}>{t}</li>)}</ul>
+        <p className="font-bold text-ik-ink">Mengisi Form = Menyetujui TnC yang berlaku</p>
       </section>
 
       {isLoading && (
-        <div className="flex flex-col gap-4 px-3 py-2 bg-white">
-          <Skeleton className="h-9 w-full rounded-lg" />
-          <Skeleton className="h-9 w-full rounded-lg" />
-          <Skeleton className="h-24 w-full rounded-lg" />
+        <div className="flex flex-col ik-form-scope ik-panel-star gap-4 px-4 py-5">
+          <Skeleton className="h-9 w-full rounded-full bg-ik-lilac" />
+          <Skeleton className="h-9 w-full rounded-full bg-ik-lilac" />
+          <Skeleton className="h-24 w-full rounded-full bg-ik-lilac" />
         </div>
       )}
 
@@ -39,7 +39,7 @@ const PublicOrderPage = () => {
       )}
 
       {availability && !availability.isOpen && (
-        <div className="rounded-md border p-4 text-sm bg-pastel-blue">
+        <div className="ik-panel p-5 text-base text-center font-ik-title text-ik-ink">
           Batch titipan sedang ditutup. Pantau info batch berikutnya lewat WhatsApp kami.
         </div>
       )}

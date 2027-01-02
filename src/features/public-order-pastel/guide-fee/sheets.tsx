@@ -29,19 +29,19 @@ export const SHEETS: Sheet[] = [
           <h3 className="subtitle">Toko</h3>
           <ul className="flex flex-wrap gap-1.5 md:gap-2">
             {SHOPS.map((shop) => (
-              <li key={shop} className="rounded-full border border-slate-200 bg-pastel-pink px-3 py-1 text-sm font-semibold text-slate-800">{shop}</li>
+              <li key={shop} className="rounded-full border border-ik-sky-line bg-ik-blush px-3 py-1 text-sm font-semibold text-ik-ink">{shop}</li>
             ))}
           </ul>
           <p>
             Toko atau produk lain?{' '}
             {ADMIN_WA ? (
-              <a className="focus-ring font-bold text-pastel-pink-text underline underline-offset-2" href={`https://wa.me/${ADMIN_WA}`} target="_blank" rel="noreferrer" draggable={false}>Hubungi admin</a>
+              <a className="focus-ring font-bold text-ik-rose underline underline-offset-2" href={`https://wa.me/${ADMIN_WA}`} target="_blank" rel="noreferrer" draggable={false}>Hubungi admin</a>
             ) : (
-              <b className="text-pastel-pink-text">Hubungi admin</b>
+              <b className="text-ik-rose">Hubungi admin</b>
             )}
           </p>
         </div>
-        <div className="grid gap-2.5 border-t border-slate-200 pt-4">
+        <div className="grid gap-2.5 border-t border-ik-sky-line pt-4">
           <h3 className="subtitle">Harga nett sudah termasuk</h3>
           <BulletList items={INCLUDED} />
         </div>
@@ -55,18 +55,18 @@ export const SHEETS: Sheet[] = [
     tab: 'Warehouse',
     title: 'Biaya Warehouse',
     intro: 'Dihitung per resi yang tiba di warehouse.',
-    color: 'bg-[#EAF6FF]',
+    color: 'bg-[#e6f2fc]',
     body: (
       <>
         <PriceCards items={WAREHOUSE_PRICES} />
         <div className="box p-3.5 md:p-4">
           <h3 className="subtitle">Layanan tambahan (optional)</h3>
-          <dl className="mt-1 divide-y divide-slate-200">
+          <dl className="mt-1 divide-y divide-ik-sky-line">
             {WAREHOUSE_EXTRAS.map((item) => (
               <div key={item.label} className="flex items-baseline justify-between gap-3 py-2.5 last:pb-0">
                 <dt>{item.label}</dt>
                 <dd className="shrink-0 text-right">
-                  <span className="price text-lg">{item.price}</span> <span className="text-[13px] text-slate-600">{item.unit}</span>
+                  <span className="price text-lg">{item.price}</span> <span className="text-[13px] text-ik-mut">{item.unit}</span>
                 </dd>
               </div>
             ))}
@@ -82,7 +82,7 @@ export const SHEETS: Sheet[] = [
     tab: 'Handcarry',
     title: 'Biaya Handcarry',
     intro: 'Dihitung berdasarkan berat barang.',
-    color: 'bg-[#FFF8D9]',
+    color: 'bg-[#fdf3d3]',
     body: (
       <>
         <PriceCards items={HANDCARRY_PRICES} />
@@ -100,7 +100,7 @@ export const SHEETS: Sheet[] = [
     title: 'Harga Paperbased',
     part: '1/2',
     intro: 'Makin banyak jumlahnya, makin murah satuannya.',
-    color: 'bg-[#F3EEFF]',
+    color: 'bg-[#fdecef]',
     body: <PriceTable title="PC / CC / Pola / 4-cut Photo" {...PHOTO_TABLE} />,
   },
   {
@@ -110,7 +110,7 @@ export const SHEETS: Sheet[] = [
     title: 'Harga Paperbased',
     part: '2/2',
     intro: 'Makin banyak jumlahnya, makin murah satuannya.',
-    color: 'bg-[#F3EEFF]',
+    color: 'bg-[#fdecef]',
     body: (
       <>
         <PriceTable title="Postcard / Artprint / Poster" {...PRINT_TABLE} />

@@ -1,6 +1,8 @@
 import { api } from '@/lib/api';
 import type { OrderStatus, OrderFilters, BulkResult, PaymentStatus, CreateManualOrderPayload, UploadProofResult, OrderDetail, OrderListResult } from '../types';
 
+
+// service untuk mengelola data order, list, bulk update, upload proof
 export const orderService = {
   list: async (
   filters: OrderFilters,

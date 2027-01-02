@@ -24,11 +24,12 @@ const OpenBatchDialog = ({ batches, onSubmit }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
+      <DialogTrigger render={
         <Button className="text-sm py-5">
           Create Order
           <Plus />
-        </Button>
+        </Button>}>
+        
       </DialogTrigger>
 
       <DialogContent>

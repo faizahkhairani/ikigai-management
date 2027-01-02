@@ -8,7 +8,8 @@
 @import '@fontsource/pacifico';
 @import '@fontsource/comic-neue/400.css';
 @import '@fontsource/comic-neue/700.css';
-@import "./features/public-order/guide-fee/guide-fee.css";
+@import "./features/public-order-pastel/theme.css";
+@import "./features/public-order-pastel/guide-fee/guide-fee.css";
 
 @custom-variant dark (&:is(.dark *));
 

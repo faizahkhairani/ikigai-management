@@ -62,7 +62,6 @@ function PillNav({ scrolled }: { scrolled: boolean }) {
                 )
               }
             >
-              {/* <Icon className="hidden size-4 lg:block" /> */}
               {title}
             </NavLink>
           </li>
@@ -90,9 +89,7 @@ export function TopNav() {
         aria-label="Halaman utama customer"
         className="pointer-events-auto justify-self-start rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <Link to="/" className="focus-ring justify-self-start rounded-xl" aria-label="Ikigai, ke halaman Guidelines">
         <Logo />
-      </Link>
       </Link>
 
       <PillNav scrolled={scrolled} />

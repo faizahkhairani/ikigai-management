@@ -1,0 +1,71 @@
+@utility price {
+  @apply font-bold tabular-nums whitespace-nowrap text-ik-ink;
+}
+
+@layer components {
+  .box { @apply rounded-[20px] border-2 border-ik-sky-line bg-white; }
+  .subtitle { @apply font-bold text-ik-ink; }
+  .note { @apply text-[13px] leading-snug text-ik-mut; }
+
+  .arrow-btn {
+    @apply focus-ring grid size-12 cursor-pointer place-items-center rounded-full border-[1.5px] border-ik-rose-line bg-white text-ik-rose hover:bg-ik-blush;
+  }
+
+  /* .sheet-tabs {
+    @apply relative -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1.5 scrollbar-none md:mx-0 md:justify-center md:px-0;
+  } */
+
+  .sheet-tabs {
+    @apply relative -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1.5 scrollbar-none md:mx-0 md:justify-center md:px-0;
+  }
+
+  /* .sheet-tab {
+    @apply focus-ring min-h-11 shrink-0 cursor-pointer rounded-full border-[1.5px] border-ik-sky-line bg-white px-4 font-ik-title text-base whitespace-nowrap text-ik-ink hover:bg-ik-blush;
+
+    &[aria-current="true"] {
+      @apply border-ik-rose bg-ik-rose text-white;
+    } */
+
+    .sheet-tab {
+      @apply focus-ring min-h-11 shrink-0 cursor-pointer rounded-full border-[1.5px] border-ik-sky-line bg-white px-4 font-ik-title text-base whitespace-nowrap text-ik-ink hover:bg-ik-blush;
+    }
+
+    .sheet-tab[aria-current="true"] {
+      @apply border-ik-rose bg-ik-rose text-white;
+    }
+
+  .sheet-card {
+    @apply col-start-1 row-start-1 flex min-w-0 origin-[50%_12px] touch-pan-y flex-col rounded-[26px] px-4 pt-11 pb-5 select-none;
+    @apply shadow-[0_2px_10px_rgb(51_72_95/0.18)] max-[359px]:px-2.5 md:px-8 md:pt-12 md:pb-8;
+    @apply pointer-events-none *:transition-opacity *:duration-200;
+
+    &[data-front="true"] { @apply pointer-events-auto cursor-grab; }
+    &[data-front="true"][data-dragging="true"] { @apply cursor-grabbing; }
+    &[data-blank="true"] > * { @apply opacity-0; }
+    &[data-moving="false"] { @apply transition-transform duration-300 ease-out motion-reduce:transition-none; }
+  }
+
+  .read-stamp {
+    @apply scale-150 rounded-xl border-[3px] border-ik-rose px-4 py-2 text-center font-ik-title text-xl text-ik-rose opacity-0 transition duration-300 motion-reduce:transition-none md:text-2xl;
+  }
+
+  .sheet-card[data-front="true"] .read-stamp {
+    @apply scale-100 -rotate-6 opacity-100 delay-200;
+  }
+
+  .price-table {
+    @apply w-full border-collapse;
+
+    caption { @apply px-3.5 pt-3.5 pb-1 text-left font-bold text-ik-ink md:px-4; }
+
+    thead tr { @apply text-[13px] text-ik-mut; }
+    thead th { @apply px-1.5 py-2 text-right font-bold text-ik-ink max-[389px]:px-1; }
+    thead th:first-child { @apply pr-1 pl-3.5 text-left font-semibold text-ik-mut max-[389px]:pl-2.5 md:pl-4; }
+
+    tbody tr { @apply border-t border-ik-sky-line; }
+    tbody th { @apply py-3 pr-1 pl-3.5 text-left text-[13px] font-semibold max-[389px]:pl-2.5 md:pl-4 md:text-[15px]; }
+    tbody td { @apply px-1.5 py-3 text-right text-[15px] max-[389px]:px-1 max-[389px]:text-[13px] md:text-lg; }
+
+    tr > :last-child { @apply pr-3.5 max-[389px]:pr-2.5 md:pr-4; }
+  }
+}

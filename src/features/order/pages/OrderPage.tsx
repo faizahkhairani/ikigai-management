@@ -24,13 +24,18 @@ const PAGE_SIZE_OPTIONS = [10, 20, 50];
 const DEFAULT_PAGE_SIZE = 20;
 
 const OrderPage = () => {
+  // state untuk search
   const [searchParams] = useSearchParams();
+  // state untuk nampung filter
   const [filters, setFilters] = useState<OrderFilters>(() =>
     readFiltersFromUrl(searchParams)
   );
+  // state untuk nampung kolom yang dipilih tabel
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  // state buat halaman
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  // state buat nampung data order yg di klik untuk dibuka detailnya
   const [detailOrderId, setDetailOrderId] = useState<string | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
 

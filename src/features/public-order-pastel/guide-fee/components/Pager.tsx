@@ -19,9 +19,9 @@ export default function Pager({ current, total, onPrevious, onNext }: Props) {
       <button type="button" aria-label="Lembar sebelumnya" onClick={onPrevious} className="arrow-btn">
         <Chevron d="m15 5-7 7 7 7" />
       </button>
-      <p role="status" className="min-w-24 text-center font-display text-base font-semibold text-slate-800 tabular-nums">
+      <p role="status" className="min-w-24 text-center font-ik-title text-base text-ik-ink tabular-nums">
         <span className="sr-only">Lembar </span>
-        {current} <span className="text-slate-600">/ {total}</span>
+        {current} <span className="text-ik-mut">/ {total}</span>
       </p>
       <button type="button" aria-label="Lembar berikutnya" onClick={onNext} className="arrow-btn">
         <Chevron d="m9 5 7 7-7 7" />

@@ -28,26 +28,21 @@ export function UserProfile() {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-            <div className="flex justify-between cursor-pointer">
-                <button className="w-full flex items-center gap-3">
-                  {isLoading ? (
-                    <>
-                      {/* Skeleton Avatar */}
-                      <Skeleton className="w-9 h-9 rounded-full shrink-0" />
-                    </>
-                  ) : (
-                    <>
-                      {/* Avatar */}
-                      <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-xs font-medium text-white shrink-0">
-                        {profile?.name?.charAt(0) ?? "?"}
-                      </div>
-                    </>
-                  )}
-                </button>
-            </div>
-          
+          <button
+            type="button"
+            aria-label="Menu akun"
+            className="flex cursor-pointer items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          />
         }
-      />
+      >
+        {isLoading ? (
+          <Skeleton className="size-9 shrink-0 rounded-full" />
+        ) : (
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-medium text-white">
+            {profile?.name?.charAt(0).toUpperCase() ?? "?"}
+          </span>
+        )}
+      </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-64">
         <DropdownMenuGroup>
           <DropdownMenuLabel className='font-normal'>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { LoaderCircle, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -27,10 +27,11 @@ const MODE_CONFIG: Record<
 type Props = {
   initialMode: TrackSearchMode;
   initialValue: string;
+  isSearching: boolean;
   onSearch: (query: TrackSearchQuery) => void;
 };
 
-const TrackSearchForm = ({ initialMode, initialValue, onSearch }: Props) => {
+const TrackSearchForm = ({ initialMode, initialValue, isSearching, onSearch }: Props) => {
   const [mode, setMode] = useState(initialMode)
   const [value, setValue] = useState(initialValue);
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +40,7 @@ const TrackSearchForm = ({ initialMode, initialValue, onSearch }: Props) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSearching) return;
     const trimmed = mode === 'identifier' ? normalizeIdentifier(value) : value.trim();
     if (!trimmed) {
       setError(`${config.label} wajib diisi`);
@@ -50,7 +52,7 @@ const TrackSearchForm = ({ initialMode, initialValue, onSearch }: Props) => {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-      <div className="grid grid-cols-3 gap-1 rounded-full bg-pastel-pink p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-full bg-ik-sky p-1">
         {(Object.keys(MODE_CONFIG) as TrackSearchMode[]).map((key) => (
           <button
             key={key}
@@ -60,10 +62,10 @@ const TrackSearchForm = ({ initialMode, initialValue, onSearch }: Props) => {
               setError(null);
             }}
             className={cn(
-              "rounded-full px-3 py-2 text-sm font-medium transition-all",
+              "focus-ring min-h-11 cursor-pointer rounded-full px-2 font-ik-title text-base transition-all sm:text-lg",
               mode === key
-                ? "bg-pastel-pink-dark text-white"
-                : "text-stone-500 hover:text-stone-800"
+                ? "bg-white text-ik-rose"
+                : "text-ik-mut hover:text-ik-ink"
             )}
           >
             {MODE_CONFIG[key].tab}
@@ -71,7 +73,7 @@ const TrackSearchForm = ({ initialMode, initialValue, onSearch }: Props) => {
         ))}
       </div>
       <Field data-invalid={!!error} className="gap-2">
-        <FieldLabel htmlFor="track-query" className="font-extrabold text-stone-700">
+        <FieldLabel htmlFor="track-query" className="font-bold text-ik-ink">
           {config.label}
         </FieldLabel>
 
@@ -84,16 +86,21 @@ const TrackSearchForm = ({ initialMode, initialValue, onSearch }: Props) => {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             aria-invalid={!!error}
-            className="h-11 rounded-xl border-stone-200 bg-white"
+            className="ik-input"
           />
 
           <Button
             type="submit"
             variant="pink"
-            className="h-10 w-full shrink-0 rounded-full px-6 font-medium sm:w-auto"
+            disabled={isSearching}
+            className="ik-btn h-12 w-full shrink-0 px-6 text-base sm:w-auto"
           >
-            <Search className="mr-2 size-4" />
-            Cari order
+            {isSearching ? (
+              <LoaderCircle className="mr-2 size-4 animate-spin" aria-hidden />
+            ) : (
+              <Search className="mr-2 size-4" aria-hidden />
+            )}
+            {isSearching ? 'Mencari...' : 'Cari order'}
           </Button>
         </div>
 

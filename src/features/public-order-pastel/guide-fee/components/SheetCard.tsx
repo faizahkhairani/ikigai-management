@@ -43,20 +43,20 @@ export default function SheetCard({ ref, sheet, index, front, dx, dragging, widt
       style={{ transform, zIndex: isReturning ? COUNT + 1 : COUNT - layer, opacity: isReturning ? Math.min(1, dx / 40) : 1 }}
     >
       <header className="flex items-start gap-3">
-        <span className="mt-0.5 grid h-8 min-w-10 place-items-center rounded-lg bg-pastel-pink-text px-2 font-display text-base font-semibold text-white">{sheet.no}</span>
+        <span className="mt-0.5 grid h-8 min-w-10 place-items-center rounded-full bg-ik-rose px-2 font-ik-title text-bold text-white">{sheet.no}</span>
         <div className="min-w-0 flex-1">
-          <h2 id={`fee-${sheet.id}`} className="font-display text-[22px] leading-tight font-semibold text-slate-900 uppercase md:text-[26px]">{sheet.title}</h2>
-          <p className="mt-1 text-slate-600">{sheet.intro}</p>
+          <h2 id={`fee-${sheet.id}`} className="font-ik-title text-[22px] leading-tight text-ik-title font-extrabold md:text-[26px]">{sheet.title}</h2>
+          <p className="mt-1 text-ik-mut">{sheet.intro}</p>
         </div>
-        {sheet.part && <span className="mt-1.5 shrink-0 text-[13px] font-bold text-slate-600">{sheet.part}</span>}
+        {sheet.part && <span className="mt-1.5 shrink-0 text-[13px] font-bold text-ik-mut">{sheet.part}</span>}
       </header>
 
-      <div className="mt-5 grid gap-4 text-slate-700">{sheet.body}</div>
+      <div className="mt-5 grid gap-4 text-ik-ink">{sheet.body}</div>
 
       {index === LAST && (
         <div className="mt-auto flex flex-col items-center gap-6 pt-8">
           <p className="read-stamp">Udah dibaca semua ✓</p>
-          <button type="button" tabIndex={isFront ? 0 : -1} onClick={onRestart} className="focus-ring min-h-12 cursor-pointer rounded-full bg-pastel-pink-text px-7 font-display text-[15px] font-semibold text-white shadow-[0_4px_0_#f8c8de] hover:bg-pink-700">
+          <button type="button" tabIndex={isFront ? 0 : -1} onClick={onRestart} className="focus-ring ik-btn min-h-12 cursor-pointer px-7 text-base">
             Baca lagi
           </button>
         </div>

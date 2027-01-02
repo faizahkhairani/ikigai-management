@@ -45,7 +45,7 @@ const Navbar = () => {
 
   return (
   <div className="sticky top-2 z-10 h-16 md:top-3 md:h-19">
-    <nav ref={navRef} aria-label="Menu utama" className="nav-bar" data-open={open}>
+    <nav ref={navRef} aria-label="Menu utama" className="nav-bar ik-nav" data-open={open}>
       <Link to="/" onClick={close} className="focus-ring justify-self-start rounded-xl" aria-label="Ikigai, ke halaman Guidelines">
         <Logo />
       </Link>

@@ -56,10 +56,11 @@ const TrackSearchPage = () => {
   return (
   <div className="mx-auto flex flex-col gap-5">
     <PageHeading title="Track Your Order">Pantau pesanan dan informasi pengiriman jastip IKIGAI dalam satu halaman.</PageHeading>
-    <div className="rounded-3xl bg-white border border-dashed border-pink-200 ring-1 ring-stone-200/70 p-4">
+    <div className="ik-panel p-4 md:p-6">
       <TrackSearchForm
         initialMode={mode}
         initialValue={resi || phone || identifier || ''}
+        isSearching={isFetching}
         onSearch={(next) =>
           setSearchParams({ ...next, ...(batchId ? { batchId } : {}) })
         }
@@ -68,7 +69,7 @@ const TrackSearchPage = () => {
         <div className="mt-4 flex flex-col justify-end gap-2 sm:flex-row sm:items-center">
           <label
             htmlFor="track-batch-filter"
-            className="text-sm font-extrabold text-stone-700"
+            className="text-sm font-bold text-ik-ink"
           >
             Filter batch
           </label>
@@ -88,7 +89,7 @@ const TrackSearchPage = () => {
           >
             <SelectTrigger
               id="track-batch-filter"
-              className="h-10 w-full rounded-xl border-stone-200 bg-white sm:w-64"
+              className="ik-input w-full sm:w-64"
             >
               <SelectValue placeholder="Semua batch" />
             </SelectTrigger>
@@ -105,7 +106,7 @@ const TrackSearchPage = () => {
     </div>
 
     {error && (
-      <div className="border-l-2 border-rose-400 bg-rose-50/60 py-3 pl-4 pr-3 text-sm text-rose-700">
+      <div className="rounded-2xl bg-rose-50 px-5 py-3 text-sm font-semibold text-rose-700">
         {(error as any).response?.data?.error ??
           "Gagal mencari order. Coba lagi."}
       </div>

@@ -14,17 +14,17 @@ type Step = {
 };
 
 const DOT = {
-  done: 'size-3 bg-pastel-pink-text',
-  current: 'size-5 border-[5px] border-pastel-pink-text bg-white',
-  problem: 'size-5 border-[5px] border-red-600 bg-white',
-  next: 'size-3 border-2 border-pastel-purple-dark bg-white',
+  done: 'ik-star size-4 text-ik-rose-line',
+  current: 'ik-star size-7 text-ik-rose',
+  problem: 'ik-star size-7 text-red-600',
+  next: 'ik-star size-4 text-ik-sky-line',
 };
 
 const LABEL = {
-  done: 'text-sm text-slate-700',
-  current: 'font-display text-xl font-semibold text-pastel-pink-text',
-  problem: 'font-display text-xl font-semibold text-red-700',
-  next: 'text-sm text-slate-500',
+  done: 'text-sm text-ik-ink',
+  current: 'font-ik-title text-xl text-ik-rose',
+  problem: 'font-ik-title text-xl text-red-700',
+  next: 'text-sm text-ik-mut',
 };
 
 const STATE_TEXT = {
@@ -86,13 +86,13 @@ const TrackingTimeline = ({ status, statusLogs }: Props) => {
                 aria-hidden
                 className={`absolute top-1/2 left-2.5 h-full border-l-2 ${
                   next.state === 'next'
-                    ? 'border-dotted border-pastel-purple-dark'
-                    : 'border-pastel-pink-text'
+                    ? 'border-dotted border-ik-sky-line'
+                    : 'border-ik-pink-line'
                 }`}
               />
             )}
-            <span aria-hidden className="relative grid size-5 shrink-0 place-items-center">
-              <span className={`rounded-full ${DOT[step.state]}`} />
+            <span aria-hidden className="relative grid size-5 shrink-0 place-items-center rounded-full bg-white">
+              <span className={`${DOT[step.state]}`} />
             </span>
             <span className={LABEL[step.state]}>
               <span className="sr-only">{STATE_TEXT[step.state]}</span>

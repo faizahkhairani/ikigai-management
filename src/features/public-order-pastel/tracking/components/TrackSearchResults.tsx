@@ -19,9 +19,9 @@ type Props = {
   onPageChange: (page: number) => void;
 };
 
-const GRID = 'grid gap-x-4 gap-y-6 pt-2 sm:grid-cols-2';
+const GRID = 'grid gap-5 pt-2 sm:grid-cols-2 lg:grid-cols-3';
 const PAGE_BUTTON =
-  'size-11 rounded-full border-[1.5px] border-pastel-pink-dark bg-white p-0 text-pastel-pink-text shadow-none hover:bg-pastel-pink hover:text-pastel-pink-text';
+  'ik-btn-line size-11 p-0';
 
 const TrackSearchResults = ({
   orders,
@@ -34,7 +34,7 @@ const TrackSearchResults = ({
     return (
       <div className={GRID}>
         {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-52 w-full rounded-[18px] bg-white/70" />
+          <Skeleton key={index} className="h-72 w-full rounded-[28px] bg-ik-sky" />
         ))}
       </div>
     );
@@ -42,14 +42,14 @@ const TrackSearchResults = ({
 
   if (orders.length === 0) {
     return (
-      <div className="flex flex-col items-center text-center gap-3 rounded-2xl border border-dashed border-pink-200 bg-white px-6 py-12">
+      <div className="flex flex-col items-center text-center ik-panel gap-3 px-6 py-12">
         <div className="space-y-1 flex flex-col items-center justify-center">
           <img src="/no-data-found.png" alt="no data found" className='object-contain lg:h-25 lg:w-25 h-20 w-20' />
-          <p className="font-display text-xl font-semibold">
+          <p className="font-ik-title text-2xl text-ik-title">
             Order tidak ditemukan
           </p>
-          <p className="text-sm text-balance text-stone-600">
-            Cek lagi nomor resi, nomor WA, atau username yang kamu masukkan, atau coba batch lain.
+          <p className="text-sm text-balance text-ik-mut">
+            Cek lagi nomor resi, nomor WA, atau username yang kamu masukkan.
           </p>
         </div>
       </div>
@@ -68,42 +68,42 @@ const TrackSearchResults = ({
             <li key={order.trackingToken} className="min-w-0">
               <Link
                 to={`/track/${order.trackingToken}`}
-                className="group relative flex h-full flex-col gap-4 rounded-[18px] bg-white px-4 pt-6 pb-3 shadow-[0_4px_16px_rgb(115_38_82/0.09)] transition before:absolute before:-top-2 before:left-5 before:h-5 before:w-16 before:-rotate-2 before:bg-pastel-purple-dark before:opacity-90 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgb(115_38_82/0.16)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pastel-blue-dark motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="ik-card group flex h-full flex-col gap-4 transition hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ik-title motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <div className="flex items-start gap-3">
-                  <div className="min-w-0 flex-1">
+                <div className="flex flex-col items-start gap-3">
+                  <div className="w-full min-w-0">
                     {title && (
-                      <p className="relative isolate w-fit max-w-full truncate px-1.5 font-display text-lg/6 font-semibold text-slate-800 before:absolute before:inset-x-0 before:bottom-0 before:-z-10 before:h-3 before:bg-pastel-purple-soft">
+                      <p className="truncate font-ik-title text-[21px]/7 text-ik-title">
                         {title}
                       </p>
                     )}
                     {order.customer.identifier && order.customer.name && (
-                      <p className="mt-1.5 truncate px-1.5 text-sm font-semibold text-slate-800">
+                      <p className="mt-1 truncate text-sm font-semibold text-ik-ink">
                         {order.customer.name}
                       </p>
                     )}
-                    <p className="mt-1 px-1.5 text-[13px] break-all text-slate-600 tabular-nums">
+                    <p className="mt-1 text-[13px] break-all text-ik-mut tabular-nums">
                       {order.resiThailand}
                     </p>
                   </div>
 
                   <Badge
-                    className={`shrink-0 rounded-[10px] border-[1.5px] border-dashed border-current/50 px-2.5 py-1 font-display text-[13px] font-medium ${order_status_class[order.status]}`}
+                    className={`ik-ribbon shrink-0 text-sm ${order_status_class[order.status]}`}
                   >
                     {order_status_label[order.status]}
                   </Badge>
                 </div>
 
                 {/* Detail */}
-                <dl className="divide-y divide-pastel-purple-dark/20 px-1.5 text-sm">
+                <dl className="divide-y divide-ik-sky-line text-sm">
                   {[
                     ['Batch', order.batch?.name ?? '-'],
                     ['Tanggal', formatDate(order.createdAt)],
                     ['Jumlah', `${order._count.items} barang`],
                   ].map(([label, value]) => (
                     <div key={label} className="flex items-baseline justify-between gap-4 py-2">
-                      <dt className="text-slate-500">{label}</dt>
-                      <dd className="min-w-0 text-right font-semibold wrap-break-words text-slate-800">
+                      <dt className="text-ik-mut">{label}</dt>
+                      <dd className="min-w-0 text-right font-semibold wrap-break-words text-ik-ink">
                         {value}
                       </dd>
                     </div>
@@ -111,7 +111,7 @@ const TrackSearchResults = ({
                 </dl>
 
                 {/* Footer */}
-                <span className="mt-auto flex items-center justify-end gap-1 border-t border-dashed border-pastel-purple-dark pt-3 font-display text-sm font-semibold text-pastel-pink-text">
+                <span className="mt-auto flex items-center justify-end gap-1 border-t border-dashed border-ik-sky-line pt-3 font-ik-title text-base text-ik-rose">
                   Lihat detail
                   <ChevronRight
                     className="size-4 transition-transform group-hover:translate-x-0.5"
@@ -126,7 +126,7 @@ const TrackSearchResults = ({
 
       {pagination && pagination.total > 0 && (
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[13px] text-slate-600">
+          <p className="text-[13px] text-ik-mut">
             Menampilkan{' '}
             {(pagination.page - 1) * pagination.pageSize + 1}–
             {Math.min(pagination.page * pagination.pageSize, pagination.total)} dari{' '}
@@ -146,7 +146,7 @@ const TrackSearchResults = ({
               <ChevronLeft className="size-5" aria-hidden />
             </Button>
             <span
-              className="font-display text-sm font-semibold whitespace-nowrap text-slate-800 tabular-nums"
+              className="font-ik-title text-sm whitespace-nowrap text-ik-ink tabular-nums"
               aria-live="polite"
             >
               {pagination.page} / {pagination.totalPages}

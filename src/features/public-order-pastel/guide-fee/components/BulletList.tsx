@@ -3,7 +3,7 @@ export default function BulletList({ items }: { items: string[] }) {
     <ul className="grid gap-2">
       {items.map((item) => (
         <li key={item} className="flex gap-2.5">
-          <span className="mt-[7px] size-2 shrink-0 rounded-full bg-pastel-pink-dark" aria-hidden="true" />
+          <span className="ik-icon-star mt-[3px] size-4 shrink-0" aria-hidden="true" />
           {item}
         </li>
       ))}

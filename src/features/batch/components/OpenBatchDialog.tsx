@@ -22,11 +22,12 @@ const OpenBatchDialog = ({ disabled, onSubmit }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <Button disabled={disabled} className="py-5">
-          Open Batch
+      <DialogTrigger render={
+        <Button className="text-sm py-5" disabled={disabled}>
+          Create Batch
           <Plus />
-        </Button>
+        </Button>}>
+        
       </DialogTrigger>
 
       <DialogContent>

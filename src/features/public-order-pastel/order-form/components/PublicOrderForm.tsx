@@ -37,14 +37,6 @@ type Props = {
   onSuccess: (trackingToken: string) => void;
 };
 
-function Sparkle({ className = 'size-3.5' }: { className?: string }) {
-  return (
-    <svg className={`shrink-0 fill-pastel-pink-text ${className}`} viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M8 0C8.7 4.9 11.1 7.3 16 8C11.1 8.7 8.7 11.1 8 16C7.3 11.1 4.9 8.7 0 8C4.9 7.3 7.3 4.9 8 0Z" />
-    </svg>
-  );
-}
-
 function SectionHeader({
   title,
   desc,
@@ -54,11 +46,11 @@ function SectionHeader({
 }) {
   return (
     <header className="mb-6">
-      <h2 className="mt-1 flex items-center gap-2 sm:text-xl font-extrabold tracking-tight text-slate-800">
-         <Sparkle />
+      <h2 className="mt-1 flex items-center gap-2 font-ik-title text-lg text-ik-title sm:text-xl">
+         <span className="ik-icon-star size-5.5 shrink-0" aria-hidden="true" />
         {title}
       </h2>
-      <p className="mt-1 text-sm text-slate-500">{desc}</p>
+      <p className="mt-1 text-sm text-ik-mut">{desc}</p>
     </header>
   );
 }
@@ -101,11 +93,11 @@ return (
     e.stopPropagation();
     form.handleSubmit();
   }}
-  className="form-card"
+  className="ik-form-scope ik-panel-star px-4 py-6 sm:p-8"
 >
 
   <FieldGroup>
-    <div className="divide-y divide-stone-200/80">
+    <div className="ik-dot-sections">
       {/* 01 — Informasi pemesan */}
       <section className="pb-8">
         <SectionHeader
@@ -131,7 +123,7 @@ return (
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  className={inputCls}
+                  className={`${inputCls} ik-input`}
                 />
                 <FieldDescription>
                   Dipakai untuk melacak pesananmu di halaman tracking.
@@ -166,7 +158,7 @@ return (
                     onChange={(e) => field.handleChange(e.target.value)}
                     aria-invalid={isInvalid}
                     placeholder="Masukkan nomor resi"
-                    className={inputCls}
+                    className={`${inputCls} ik-input`}
                     maxLength={ORDER_LIMITS.resi}
                   />
                   <FieldDescription>
@@ -185,7 +177,7 @@ return (
               return (
                 <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor={field.name}>Foto bukti resi</FieldLabel>
-                    <div className='upload-box'>
+                    <div className='ik-upload'>
                       <ImagePicker
                         id={field.name}
                         file={field.state.value}
@@ -221,7 +213,7 @@ return (
                 size="sm"
                 disabled={itemsField.state.value.length >= ORDER_LIMITS.maxItems}
                 onClick={() => itemsField.pushValue({ ...emptyItem })}
-                className="px-3 py-4"
+                className="ik-btn-line h-11 px-4 text-sm"
               >
                 <Plus className="mr-1.5 size-4 " />
                 Tambah barang
@@ -232,10 +224,10 @@ return (
               {itemsField.state.value.map((_, index) => (
                 <div
                   key={index}
-                  className="rounded-2xl bg-pink-50 border-dashed border-pink-500 border p-4"
+                  className="rounded-[26px] bg-ik-lilac p-4"
                 >
                   <div className="mb-4 flex items-center justify-between">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-900">
+                    <span className="text-sm font-bold text-ik-ink">
                       Barang {String(index + 1).padStart(2, "0")}
                     </span>
 
@@ -245,7 +237,7 @@ return (
                         variant="ghost"
                         size="icon"
                         aria-label={`Hapus barang ${index + 1}`}
-                        className="size-8 rounded-full text-pastel-pink-text hover:bg-rose-50 hover:text-rose-600"
+                        className="size-8 rounded-full text-ik-rose hover:bg-rose-50 hover:text-rose-600"
                         onClick={() => itemsField.removeValue(index)}
                       >
                         <Trash2 className="size-4" />
@@ -272,7 +264,7 @@ return (
                                   field.handleChange(e.target.value)
                                 }
                                 aria-invalid={isInvalid}
-                                className={inputCls}
+                                className={`${inputCls} ik-input`}
                                 maxLength={ORDER_LIMITS.itemName}
                               />
                               {isInvalid && (
@@ -302,7 +294,7 @@ return (
                                   field.handleChange(e.target.value)
                                 }
                                 aria-invalid={isInvalid}
-                                className={inputCls}
+                                className={`${inputCls} ik-input`}
                               />
                               {isInvalid && (
                                 <FieldError errors={field.state.meta.errors} />
@@ -318,7 +310,7 @@ return (
                         <Field>
                           <FieldLabel>
                             Catatan{" "}
-                            <span className="font-normal text-stone-400">
+                            <span className="font-normal text-ik-mut">
                               (opsional)
                             </span>
                           </FieldLabel>
@@ -328,7 +320,7 @@ return (
                             value={field.state.value}
                             onBlur={field.handleBlur}
                             onChange={(e) => field.handleChange(e.target.value)}
-                            className={inputCls}
+                            className={`${inputCls} ik-input`}
                             maxLength={ORDER_LIMITS.itemNote}
                           />
                         </Field>
@@ -339,11 +331,11 @@ return (
               ))}
             </div>
 
-            <div className="mt-5 flex items-baseline justify-between border-t border-dashed border-stone-500 pt-4">
-              <span className="text-sm text-black">Total jenis barang</span>
-              <span className="font-serif text-lg text-stone-900">
+            <div className="mt-5 flex items-baseline justify-between border-t border-ik-sky-line pt-4">
+              <span className="text-sm text-ik-ink">Total jenis barang</span>
+              <span className="text-lg font-bold text-ik-ink">
                 {itemsField.state.value.length}{" "}
-                <span className="text-sm text-black">barang</span>
+                <span className="text-sm text-ik-ink">barang</span>
               </span>
             </div>
           </section>
@@ -355,7 +347,7 @@ return (
     <div className="space-y-4">
       <div className="flex items-start gap-2.5">
         <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-        <p className="text-xs leading-5">
+        <p className="text-sm leading-5">
           Pastikan nomor resi dan informasi barang sudah benar sebelum mengirim
           pesanan.
         </p>
@@ -367,7 +359,7 @@ return (
             type="submit"
             disabled={isSubmitting}
             variant="pink"
-            className="group h-10 w-full rounded-full text-sm font-medium transition-all disabled:opacity-60"
+            className="ik-btn ik-btn-main group h-13 w-full text-base transition-all disabled:opacity-60"
           >
             {isSubmitting ? (
               <>

@@ -46,14 +46,14 @@ const ImagePicker = ({ id, file, onChange, isInvalid }: Props) => {
 
       {preview ? (
         <>
-          <img src={preview} alt="Preview foto resi" className="size-20 rounded-md object-cover" />
+          <img src={preview} alt="Preview foto resi" className="size-20 rounded-2xl object-cover" />
           <div className="flex flex-col gap-1">
             <span className="max-w-48 truncate text-xs text-muted-foreground">{file?.name}</span>
             <div className="flex gap-2">
-              <Button type="button" size="sm" variant="pastel" onClick={openPicker}>
+              <Button type="button" size="sm" variant="pastel" className="ik-btn-file" onClick={openPicker}>
                 Ganti
               </Button>
-              <Button type="button" size="sm" variant="destructive" onClick={handleClear}>
+              <Button type="button" size="sm" variant="destructive" className="rounded-full" onClick={handleClear}>
                 <X />
                 Hapus
               </Button>
@@ -65,8 +65,8 @@ const ImagePicker = ({ id, file, onChange, isInvalid }: Props) => {
         <Button
           type="button"
           variant="pastel"
-          className={cn( 
-          isInvalid && 'border-destructive text-destructive')}
+          className={cn('ik-btn-file',
+          isInvalid && 'ik-invalid')}
           onClick={openPicker}
         >
           Pilih Foto

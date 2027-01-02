@@ -15,12 +15,12 @@ export default function GuideFeePage() {
   } = useSheetStack();
 
   return (
-    <div className="-mx-4 overflow-x-clip px-4 md:-mx-16 md:px-16">
+    <div className="-mx-4 overflow-x-clip px-4 md:-mx-15 md:px-15">
       <PageHeading title="[Guidelines FEE] BKK - INA by Ikigai">Mohon dibaca & diperhatikan sampai akhir agar tidak terjadi miskomunikasi</PageHeading>
 
       <SheetTabs active={SHEETS[front].tab} onSelect={goTo} />
 
-      <p className={`mt-3 flex h-8 items-center justify-center gap-2 font-display text-base font-semibold text-pastel-pink-text transition-opacity duration-300 ${showHint ? 'opacity-100' : 'opacity-0'}`} aria-hidden={!showHint}>
+      <p className={`mt-3 flex h-8 items-center justify-center gap-2 font-ik-title text-base text-ik-rose transition-opacity duration-300 ${showHint ? 'opacity-100' : 'opacity-0'}`} aria-hidden={!showHint}>
         <svg className="w-5 h-5 fill-none stroke-current stroke-[2.4]" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
         Silakan digeser
       </p>
