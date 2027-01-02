@@ -20,11 +20,11 @@ const BatchPage = lazy(() => import('@/features/batch/pages/BatchPage'));
 const CustomerPage = lazy(() => import('@/features/customer/pages/CustomerPage'));
 
 // Public (customer)
-const PublicOrderPage = lazy(() => import('@/features/public-order-pastel/pages/PublicOrderPage'));
-const TrackSearchPage = lazy(() => import('@/features/public-order-pastel/pages/TrackSearchPage'));
-const TrackDetailPage = lazy(() => import('@/features/public-order-pastel/pages/TrackDetailPage'));
-const GuidelinesAndFeePage = lazy(() => import("@/features/public-order-pastel/pages/GuideFeePage"));
-const UnclaimedPage = lazy(() => import('@/features/public-order-pastel/pages/UnclaimedPage'));
+const PublicOrderPage = lazy(() => import('@/features/public-order/pages/PublicOrderPage'));
+const TrackSearchPage = lazy(() => import('@/features/public-order/pages/TrackSearchPage'));
+const TrackDetailPage = lazy(() => import('@/features/public-order/pages/TrackDetailPage'));
+const GuidelinesAndFeePage = lazy(() => import("@/features/public-order/pages/GuideFeePage"));
+const UnclaimedPage = lazy(() => import('@/features/public-order/pages/UnclaimedPage'));
 
 function PageLoader() {
   return (

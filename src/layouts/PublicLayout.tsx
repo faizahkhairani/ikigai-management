@@ -1,4 +1,4 @@
-import Navbar from "@/features/public-order-pastel/components/Navbar";
+import Navbar from "@/features/public-order/components/Navbar";
 import { Outlet } from "react-router-dom";
 
 const PublicLayout = () => (
